@@ -202,6 +202,10 @@ h3{font-size:23px;letter-spacing:-.035em;line-height:1.26}
 .row span{color:var(--dim);font-size:14px;white-space:nowrap}
 article+article{border-top:1px solid var(--line);margin-top:28px;padding-top:28px}
 article strong{display:block;margin:8px 0 11px;color:var(--accent);letter-spacing:-.01em;font-size:16px;font-weight:600}
+.duties{margin:12px 0 0;padding-left:1.15em;color:var(--dim);line-height:1.55}
+.duties li{padding-left:.25em}
+.duties li+li{margin-top:7px}
+.duties li::marker{color:var(--accent)}
 #tentang h3{margin:32px 0 16px}
 .skills>div,.facts>div{border-top:1px solid var(--line);display:grid;grid-template-columns:34% 1fr;gap:4%;padding:15px 0}
 dt{font-weight:650;letter-spacing:-.015em}

@@ -183,12 +183,12 @@ const strings=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textCon
 function language(lang){
  const en=lang==='en';
  document.documentElement.lang=lang;
- document.title='Ahmad Rifki Ferdian — '+(en?'Mechatronics & Marine Robotics':'Mekatronika & Robotika Maritim');
+ document.title='Ahmad Rifki Ferdian — '+(en?'Mechatronics & Robotics':'Mekatronika & Robotika');
  strings.forEach(([el,id,eng])=>el.textContent=en?eng:id);
  $('#language').title=en?'Bahasa Indonesia':'English';
  $('#language').setAttribute('aria-label',$('#language').title);
  $('#cv').download=en?'CV-Ferdian-EN.pdf':'CV-Ferdian.pdf';
- $('#cv').href=$('#cv').download+'?v=blue1';
+ $('#cv').href=$('#cv').download+'?v=controls1';
  $('#theme').setAttribute('aria-label',en?'Toggle theme':'Ganti tema');
  $('#replay').title=en?'Replay intro':'Ulangi intro';
  $('#replay').setAttribute('aria-label',$('#replay').title);
