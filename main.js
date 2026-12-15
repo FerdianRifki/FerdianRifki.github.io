@@ -1,119 +1,153 @@
+// A single record per project keeps the gallery and its deep link in sync.
 const projects=[
- [
-  64,
-  "Navikara Smart Life Buoy",
-  "Saya mengembangkan pelampung penyelamat berbentuk U agar tim SAR dapat mengarahkannya kepada korban dari jarak jauh. Lambung komposit fiberglass dilengkapi empat pendorong T200 yang memungkinkan gerak ke berbagai arah. Pada uji lapangan, Navikara menarik beban 83,10 kg dengan kecepatan stabil 0,38 m/s. Dalam pengujian terpisah, jangkauan kendali mencapai 172,94 m tanpa penghalang."
- ],
- [
-  57,
-  "Mini eROV V1",
-  "Untuk inspeksi bagian dalam pipa, saya merancang robot bawah air dengan tujuh pendorong di sekeliling tabung elektronik kedap air. Susunan pendorong membantu pilot mempertahankan arah di ruang sempit. Kubah transparan di bagian depan melindungi kamera navigasi sekaligus menjaga bidang pandangnya."
- ],
- [
-  40,
-  "eAUV 2024 V2.1",
-  "Bersama tim EMOSVER PENS, saya mengembangkan robot bawah air otonom untuk Kontes Robot Bawah Air Indonesia 2024. Saya merancang dudukan dua kamera untuk navigasi visual dan mekanisme pelepas muatan. Penempatan baterai serta tabung elektronik memperhitungkan distribusi massa agar robot tetap seimbang saat bermanuver."
- ],
- [
-  46,
-  "ASV Pemantau Tumpahan Minyak",
-  "Dalam program PKM-KC 2024, saya merancang katamaran untuk pemantauan tumpahan minyak. Empat pendorong dalam konfigurasi X memungkinkan kapal bergeser ke samping tanpa mengubah arah haluan. Saya menempatkan perangkat navigasi dan komunikasi di atas garis air untuk melindunginya dari percikan."
- ],
- [
-  29,
-  "Panel Kontrol Denford Micromill",
-  "Saya merancang tata letak panel kontrol mesin CNC Denford Micromill dengan mempertimbangkan ruang pemasangan, pendinginan, dan akses perawatan. Saya menempatkan kipas di dekat penggerak motor stepper dan memasang terminal pada rel DIN agar teknisi dapat memeriksa sambungan kabel dengan mudah."
- ],
- [
-  60,
-  "Prototipe Tuas Kendali Kereta Cepat",
-  "Saya mengembangkan prototipe tuas kendali dengan mekanisme roda gigi yang memberikan tahanan mekanis saat tuas digerakkan. Saya membagi rumah tuas menjadi beberapa bagian agar setiap komponen dapat dicetak dengan metode FDM dan dilepas secara terpisah saat pengujian."
- ]
-];
-const english=[
- [
-  "Navikara Smart Life Buoy",
-  "I developed a U-shaped rescue buoy that search and rescue teams can steer remotely. Four T200 thrusters allow the fiberglass hull to move in any direction. In field trials, Navikara towed 83.10 kg at a steady 0.38 m/s. A separate line-of-sight test established a wireless control range of 172.94 m."
- ],
- [
-  "Mini eROV V1",
-  "I designed a compact, remotely operated vehicle for internal pipe inspections. Seven thrusters arranged around the watertight electronics cylinder help the pilot hold a steady heading in confined spaces. A transparent dome protects the forward camera while preserving its field of view."
- ],
- [
-  "eAUV 2024 V2.1",
-  "I worked with the EMOSVER team at PENS on an autonomous vehicle for the 2024 Indonesian Underwater Robot Contest. I designed a dual-camera mount for visual navigation and a payload release mechanism. I positioned the battery and electronics cylinders to balance the vehicle during maneuvers."
- ],
- [
-  "Oil Spill Monitoring ASV",
-  "For a 2024 PKM-KC research project, I designed a catamaran to monitor oil spills. Four thrusters in an X configuration allow the vessel to move sideways while maintaining its heading. I mounted the navigation and communications equipment above the waterline to protect it from spray."
- ],
- [
-  "Denford Micromill Control Panel",
-  "I designed the layout of a Denford Micromill CNC control enclosure to fit the available space while allowing airflow and service access. I placed fans near the stepper motor drivers and mounted the terminals on DIN rails so technicians could inspect the wiring easily."
- ],
- [
-  "High-Speed Train Control Lever",
-  "I developed a control lever prototype with a gear mechanism that provides tactile resistance as the operator moves the lever. I divided the housing into modules so each part could be 3D printed using FDM and removed individually during testing."
- ]
+ {
+  route:'navikara',image:64,group:'marine',
+  title:['Navikara Smart Life Buoy','Navikara Smart Life Buoy'],
+  note:['Pelampung penyelamat dengan kendali nirkabel dan navigasi GPS.','A remotely controlled rescue buoy with GPS return-to-launch.'],
+  description:[
+   'Navikara dirancang agar tim SAR dapat mengirim pelampung dari tepi perairan dan menarik korban kembali. Lambung berbentuk U menyediakan ruang untuk berpegangan. Empat pendorong T200 memungkinkan pelampung bergerak ke samping tanpa memutar haluan.',
+   'Navikara lets rescue teams steer a buoy from shore and tow a person back. The U-shaped fiberglass hull provides a handhold. Four T200 thrusters let the buoy move sideways without turning, and GPS guides its return to the launch point.'
+  ],
+  facts:[
+   ['Kontribusi','Contribution','Perancangan lambung, integrasi sistem kendali, dan uji lapangan.','Hull design, control system integration and field testing.'],
+   ['Uji tarik','Towing test','Kecepatan stabil 0,38 m/s saat menarik beban 83,10 kg.','Maintained 0.38 m/s while towing 83.10 kg.'],
+   ['Uji komunikasi','Radio test','Jangkauan kendali mencapai 172,94 m tanpa penghalang.','Reached a line-of-sight range of 172.94 m.']
+  ]
+ },
+ {
+  route:'mini-erov',image:57,group:'marine',
+  title:['Mini eROV V1','Mini eROV V1'],
+  note:['Robot bawah air untuk inspeksi bagian dalam pipa berdiameter 60 cm.','An underwater inspection robot designed for pipes 60 cm in diameter.'],
+  description:[
+   'Diameter pipa membatasi lebar robot dan ruang untuk bermanuver. Desain Mini eROV V1 menempatkan komponen elektronik di dalam satu tabung kedap air. Tujuh pendorong di sekeliling tabung mengatur arah gerak dan menjaga orientasi kamera.',
+   'The pipe diameter limits both the width of the vehicle and the space available to steer. Mini eROV V1 houses its electronics in a single watertight cylinder. Seven thrusters around the cylinder control movement and keep the camera aligned with the pipe.'
+  ],
+  facts:[
+   ['Kontribusi','Contribution','Desain mekanik 3D, tata letak pendorong, dan rancangan penutup tabung.','3D mechanical design, thruster layout and cylinder end caps.'],
+   ['Sistem optik','Optics','Kubah transparan melindungi kamera depan tanpa menghalangi pandangan.','A transparent dome protects the forward camera while preserving its field of view.'],
+   ['Program','Competition','TEKNOFEST 2026, kategori lanjutan sistem bawah air nirawak.','TEKNOFEST 2026, Unmanned Underwater Systems, Advanced Category.']
+  ]
+ },
+ {
+  route:'eauv',image:40,group:'marine',
+  title:['eAUV 2024 V2.1','eAUV 2024 V2.1'],
+  note:['Robot bawah air otonom dengan dua kamera dan mekanisme pelepas muatan.','An autonomous underwater vehicle with two cameras and a payload release mechanism.'],
+  description:[
+   'Tim EMOSVER PENS mengembangkan eAUV untuk mengenali sasaran dan melepaskan muatan di bawah air. Dua dudukan kamera memperluas bidang pandang. Posisi tabung baterai dan elektronik disesuaikan untuk menjaga keseimbangan saat robot bermanuver.',
+   'The EMOSVER PENS team developed this vehicle to locate underwater targets and release a payload. Two camera mounts extend its field of view. The battery and electronics housings are positioned to keep the vehicle balanced as it maneuvers.'
+  ],
+  facts:[
+   ['Kontribusi','Contribution','Perancangan dudukan kamera dan mekanisme pelepas muatan.','Designed the dual-camera mounting system and payload release mechanism.'],
+   ['Kompetisi','Competition','Kontes Robot Bawah Air Indonesia 2024.','Indonesian Underwater Robot Contest, 2024.']
+  ]
+ },
+ {
+  route:'asv',image:46,group:'marine',
+  title:['ASV Pemantau Tumpahan Minyak','Oil Spill Monitoring ASV'],
+  note:['Katamaran otonom yang dapat bergeser tanpa mengubah arah haluan.','An autonomous catamaran that can move laterally while holding its heading.'],
+  description:[
+   'Dua lambung menopang sensor pemantauan kualitas air. Empat pendorong dalam konfigurasi X memungkinkan kapal bergeser ke samping saat mendekati titik pengamatan. Perangkat navigasi dan komunikasi berada di atas garis air agar terlindung dari percikan.',
+   'Twin hulls provide a stable platform for water quality sensors. Four thrusters in an X configuration allow the vessel to move sideways as it approaches a sampling point. A raised enclosure keeps the navigation and radio equipment above the waterline.'
+  ],
+  facts:[
+   ['Kontribusi','Contribution','Desain lambung, tata letak pendorong, dan integrasi sensor.','Hull design, thruster placement and sensor integration.'],
+   ['Pendanaan','Funding','Program Kreativitas Mahasiswa bidang Karsa Cipta (PKM-KC), 2024.','PKM-KC student innovation research grant, 2024.']
+  ]
+ },
+ {
+  route:'micromill',image:29,group:'industry',
+  title:['Panel Kontrol Denford Micromill','Denford Micromill Control Panel'],
+  note:['Tata letak panel CNC yang mempertimbangkan pendinginan dan akses perawatan.','A CNC panel layout designed around airflow and service access.'],
+  description:[
+   'Ruang di dalam panel CNC harus menampung catu daya, penggerak motor stepper, dan terminal kabel. Kipas diarahkan ke komponen yang menghasilkan panas. Terminal pada rel DIN memudahkan pemeriksaan kabel saat perawatan.',
+   'The CNC enclosure must fit a power supply, stepper motor drives and terminal blocks in a confined space. Fans direct airflow across the drives and power supply. DIN rail terminals keep wiring accessible for maintenance.'
+  ],
+  facts:[
+   ['Kontribusi','Contribution','Pemodelan 3D boks panel, penempatan komponen, dan perencanaan jalur kabel.','3D enclosure modeling, component layout and cable routing.'],
+   ['Aplikasi','Application','Pembaruan sistem kontrol mesin CNC Denford Micromill.','Control system retrofit for a Denford Micromill CNC machine.']
+  ]
+ },
+ {
+  route:'lever',image:60,group:'industry',
+  title:['Tuas Kendali Kereta Cepat','High-Speed Train Control Lever'],
+  note:['Prototipe tuas dengan mekanisme roda gigi dan rumah modular hasil cetak 3D.','A geared control lever prototype with a modular 3D-printed housing.'],
+  description:[
+   'Rangkaian roda gigi memberi tahanan mekanis saat tuas digerakkan. Rumah tuas terdiri dari beberapa bagian yang dapat dicetak dan dibongkar secara terpisah sehingga perubahan desain dapat diuji tanpa membuat ulang seluruh prototipe.',
+   'A gear train provides tactile resistance as the lever moves. The housing splits into parts that can be printed and removed separately, allowing design changes to be tested without rebuilding the entire prototype.'
+  ],
+  facts:[
+   ['Kontribusi','Contribution','Perancangan roda gigi, dudukan, dan rumah tuas serta pembuatan prototipe.','Gear design, mounting brackets, housing design and prototyping.'],
+   ['Fabrikasi','Fabrication','Cetak 3D dengan metode fused deposition modeling (FDM).','Fused deposition modeling (FDM) for the 3D-printed parts.']
+  ]
+ }
 ];
 const $=s=>document.querySelector(s);
 const modal=$('dialog');
-const routes=['navikara','mini-erov','eauv','asv','micromill','lever'];
-const notes=[
- ['Pelampung penyelamat dengan empat pendorong','Rescue buoy with four thrusters'],
- ['Robot inspeksi untuk ruang sempit','Inspection robot for confined spaces'],
- ['Navigasi dua kamera dan pelepas muatan','Dual-camera navigation and payload release'],
- ['Katamaran dengan kendali gerak menyamping','Catamaran with lateral control'],
- ['Tata letak dan pendinginan panel CNC','CNC panel layout and cooling'],
- ['Mekanisme roda gigi dan rumah cetak 3D','Gear mechanism and 3D-printed housing']
-];
+const routes=projects.map(p=>p.route);
 let current=0;
-const categories=[
- ['Penyelamatan di air','Water rescue'],
- ['Inspeksi bawah air','Underwater inspection'],
- ['Robot otonom','Autonomous robotics'],
- ['Pemantauan lingkungan','Environmental monitoring'],
- ['Otomasi industri','Industrial automation'],
- ['Desain mekanik','Mechanical design']
-];
+let mediaList=[];
+let group='all';
 function gallery(en){
  const grid=$('#grid');
+ const lang=Number(en);
  grid.replaceChildren();
- projects.forEach(([id,title],i)=>{
+ projects.forEach((project,i)=>{
+  if(group!=='all'&&group!==project.group)return;
   const button=document.createElement('button');
   button.setAttribute('aria-haspopup','dialog');
+  button.dataset.project=project.route;
   button.innerHTML=`
-    <span class="render"><img loading="lazy" alt="" src="${id}.webp"></span>
+    <span class="render"><img loading="lazy" alt="" src="${project.image}.webp"></span>
     <span class="description">
-      <small>${categories[i][+en]}</small>
-      <strong>${en?english[i][0]:title}</strong>
-      <span>${notes[i][+en]}</span>
-      <span class="read">${en?'View project':'Lihat detail'}</span>
+      <strong>${project.title[lang]}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></strong>
+      <span>${project.note[lang]}</span>
     </span>`;
-  button.onclick=()=>openProject(i);
+  button.onclick=()=>openProject(i,group);
   grid.append(button);
  });
 }
+const filters=document.querySelectorAll('.filters button');
+for(const filter of filters)filter.onclick=()=>{
+ group=filter.dataset.group;
+ for(const item of filters)item.setAttribute('aria-pressed',item===filter);
+ gallery(document.documentElement.lang==='en');
+};
+// A gallery selection limits the pager. The independent hero links open the full collection.
+function projectOrder(){
+ const selected=history.state?.category;
+ return projects.flatMap((project,i)=>!selected||selected==='all'||selected===project.group?[i]:[]);
+}
 function display(i){
  current=i;
- const [id,title,copy]=projects[i];
- const en=document.documentElement.lang==='en';
- const [name,desc]=en?english[i]:[title,copy];
- $('#count').textContent=(en?'Project ':'Proyek ')+(i+1)+' / '+routes.length;
- $('#detail').textContent=name;
- $('dialog img').src=id+'.webp';
- $('dialog img').alt=name;
- $('dialog p').textContent=desc;
+ const {image,title,description,facts}=projects[i];
+ const lang=Number(document.documentElement.lang==='en');
+ const order=projectOrder();
+ $('#count').textContent=(lang?'Project ':'Proyek ')+(order.indexOf(i)+1)+' / '+order.length;
+ $('#detail').textContent=title[lang];
+ $('dialog img').src=image+'.webp';
+ $('dialog img').alt=title[lang];
+ $('dialog p').textContent=description[lang];
+ const list=$('dialog .facts');
+ list.replaceChildren();
+ for(const fact of facts){
+  const row=document.createElement('div');
+  const dt=document.createElement('dt'),dd=document.createElement('dd');
+  dt.textContent=fact[lang];
+  dd.textContent=fact[lang+2];
+  row.append(dt,dd);
+  list.append(row);
+ }
  renderFiles(routes[i],$(".story .files"));
  if(!modal.open)modal.showModal();
  $('.story').scrollTop=0;
 }
-function openProject(i){
- history.pushState({fromGallery:true},'','#project-'+routes[i]);
+function openProject(i,category='all'){
+ history.pushState({fromGallery:true,category},'','#project-'+routes[i]);
  display(i);
 }
 function navigate(step){
- const i=(current+step+routes.length)%routes.length;
+ const order=projectOrder();
+ const i=order[(order.indexOf(current)+step+order.length)%order.length];
  history.replaceState(history.state,'','#project-'+routes[i]);
  display(i);
 }
@@ -151,11 +185,10 @@ function language(lang){
  document.documentElement.lang=lang;
  document.title='Ahmad Rifki Ferdian — '+(en?'Mechatronics & Marine Robotics':'Mekatronika & Robotika Maritim');
  strings.forEach(([el,id,eng])=>el.textContent=en?eng:id);
- $('#language').textContent=en?'ID':'EN';
- $('#language').lang=en?'id':'en';
  $('#language').title=en?'Bahasa Indonesia':'English';
  $('#language').setAttribute('aria-label',$('#language').title);
- $('#cv').href=en?'CV-Ferdian-EN.pdf':'CV-Ferdian.pdf';
+ $('#cv').download=en?'CV-Ferdian-EN.pdf':'CV-Ferdian.pdf';
+ $('#cv').href=$('#cv').download+'?v=blue1';
  $('#theme').setAttribute('aria-label',en?'Toggle theme':'Ganti tema');
  $('dialog button').setAttribute('aria-label',en?'Close':'Tutup');
  for(const el of document.querySelectorAll('.craft')){
@@ -189,15 +222,15 @@ $('#menu').addEventListener('click',()=>{
 $('header').addEventListener('focusout',e=>{
  if(e.relatedTarget&&!$('header').contains(e.relatedTarget))menu(false);
 });
-$('.feature').onclick=()=>openProject(0);
-// Keep the underline in sync with the visible section and direct links.
+// Keep the navigation highlight in sync with the visible section and direct links.
 const navigation=[...document.querySelectorAll('nav a')];
 function activeSection(){
  const end=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3;
  const currentLink=end?navigation.at(-1):navigation.filter(a=>$(a.hash).getBoundingClientRect().top<=135).at(-1);
  for(const link of navigation){
-  if(link===currentLink)link.setAttribute('aria-current','location');
-  else link.removeAttribute('aria-current');
+  if(link===currentLink){
+   if(!link.hasAttribute('aria-current'))link.setAttribute('aria-current','location');
+  }else link.removeAttribute('aria-current');
  }
 }
 window.addEventListener('scroll',activeSection,{passive:true});
@@ -205,7 +238,7 @@ window.addEventListener('resize',activeSection);
 activeSection();
 
 // Attach approved media formats only. File names are plain text, never HTML.
-var mediaList;
+
 function renderFiles(folder,container){
  container.replaceChildren();
  for(const file of mediaList||[]){

@@ -1,72 +1,76 @@
-// Keep the hull, its reflection, and the surface in the same coordinate system.
+// Animated side view. Positions are normalized so a resize preserves a manual drag.
 (()=>{
   const board=document.querySelector('.board');
-  const surface=board.querySelector('.surface');
-  const ripples=board.querySelector('.ripple');
   const toggle=document.querySelector('#motion');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const controls=[
-    {el:board.querySelector('#usv'),position:.22,direction:1,speed:1},
-    {el:board.querySelector('#rov'),position:.76,direction:-1,speed:.64}
+  const surface=board.querySelector('.surface'), ocean=board.querySelector('.ocean');
+  const swell=board.querySelector('.swell'), ripple=board.querySelector('.ripple');
+  const craft=[
+    {el:board.querySelector('#usv'),label:board.querySelector('.top'),anchor:.305,depth:0,phase:0},
+    {el:board.querySelector('#rov'),label:board.querySelector('.bottom'),anchor:.69,depth:.717,phase:1.2}
   ];
-  let width,height,water,frequency,time=0,frame=0,last=0;
-  let visible=false,paused=reduced.matches;
-  const clamp=(v,low,high)=>Math.max(low,Math.min(v,high));
-  const wave=x=>water+Math.sin(x*frequency-time*.91)*4.7+
-                    Math.sin(x*frequency*2-time*1.21+1.1)*1.9;
-
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
+  let w,h,time=0,last=0,frame=0;
+  let paused=reduced.matches,visible=false;
+  const water=(x,delay=0)=>h*(.431+Math.sin(x/w*9.1-time*.78+delay)*.012+
+    Math.sin(x/w*17.2-time*1.05+delay)*.004);
   function paintWater(){
-    let path='',traces='';
-    // A few points per crest are enough for the shallow, low-amplitude swell.
-    for(let x=0;x<width+8;x+=8)path+=(x?'L':'M')+x+' '+wave(x).toFixed(2);
-    for(let n=0;n<6;n++){
-      const x=((n+.32+Math.sin(time*.43+n)*.15)/6)*width;
-      const w=width*(n%2?.087:.055);
-      const y=wave(x)+13+n%3*3;
-      traces+='M'+x+' '+y+'q'+(w/2)+' '+(3*Math.sin(n+time*.6))+' '+w+' '+(wave(x+w)-wave(x))*.53;
+    let path='',back='',streaks='';
+    for(let i=0;i<=90;i++){
+      const x=w*i/90;
+      const point=(i?'L':'M')+x.toFixed(2)+' ';
+      path+=point+water(x).toFixed(2);
+      back+=point+(water(x,1.4)-h*.012).toFixed(2);
+    }
+    for(let i=0;i<5;i++){
+      const x=w*(.03+.207*i+Math.sin(time*.52+i)*.018);
+      const y=water(x)+h*(.035+i%2*.035);
+      const length=w*(i%2 ? .106 : .067);
+      streaks+='M'+x+' '+y+'q'+(length*.55)+' '+(Math.sin(i+time*.61)*2)+' '+length+' '+(water(x+length)-water(x))*.58;
     }
     surface.setAttribute('d',path);
-    ripples.setAttribute('d',traces);
+    ocean.setAttribute('d',path+'V'+h+'H0Z');
+    swell.setAttribute('d',back);
+    ripple.setAttribute('d',streaks);
   }
-
-  function resize(){
-    if(!board.clientWidth)return;
-    width=board.clientWidth;
-    height=board.clientHeight;
-    frequency=2*Math.PI/clamp(width*.36,248,455);
-    water=height*.47;
-    for(const c of controls){
-      c.w=c.el.offsetWidth;
-      c.h=c.el.offsetHeight;
-      c.range=width+c.w+36;
-      if(c.depth)c.depth=limitDepth(c,c.depth);
-      c.x=clamp((c.position??.5)*width,c.w/2,width-c.w/2);
-    }
-    draw(0);
-  }
-
-  function draw(dt){
-    time+=dt;
+  // Each vehicle stays in view. Dragging establishes a new resting position.
+  function draw(){
+    if(!w||!h)return;
     paintWater();
-    for(const c of controls){
-      if(!c.drag&&!c.focus){
-        c.x+=dt*c.direction*c.speed*clamp(width/24,19,56);
-        if(c.x>width+c.w/2+18)c.x-=c.range;
-        if(c.x<-c.w/2-18)c.x+=c.range;
+    for(const c of craft){
+      const boat=c===craft[0];
+      const drift=Math.sin(time*(boat ? .41 : .35)+c.phase)*.045;
+      c.x=clamp(c.anchor+(c.drag||c.focus?0:drift-c.offset),c.width/2/w+.03,.97-c.width/2/w);
+      const x=c.x*w;
+      const y=boat?water(x)-c.height*.865:h*c.depth-c.height*.5+Math.sin(time*.94)*h*.012;
+      const pitch=boat?Math.atan2(water(x+c.width*.44)-water(x-c.width*.44),c.width*.88):Math.sin(time*.71)*.025;
+      c.el.style.transform='translate3d('+(x-c.width/2)+'px,'+y+'px,0) rotate('+pitch+'rad)';
+      // Move the caption to the free side as the vehicle crosses the center.
+      const right=c.x<.5;
+      if(c.right!==right){
+        c.right=right;
+        c.label.classList.toggle('right',right);
       }
-      c.position=c.x/width;
-      const boat=c===controls[0];
-      const pitch=boat?Math.atan2(wave(c.x+c.w*.45)-wave(c.x-c.w*.45),c.w*.9):Math.sin(time*.83)*.026;
-      const y=boat?wave(c.x)-c.h*.87:height*.79-c.h*.5+Math.sin(time*1.1)*3+(c.depth||0);
-      c.el.style.transform='translate3d('+(c.x-c.w/2)+'px,'+y+'px,0) rotate('+pitch+'rad)';
+      const reach=(Math.abs(.5-c.x)+.16)*w-c.width*(boat ? .37 : .55);
+      c.label.classList.toggle('crowded',reach<23);
+      c.label.style.setProperty('--reach',Math.max(0,reach)+'px');
     }
   }
-
+  function resize(){
+    w=board.clientWidth;
+    h=board.clientHeight;
+    for(const c of craft){
+      c.width=c.el.offsetWidth;
+      c.height=c.el.offsetHeight;
+      c.offset??=0;
+    }
+    draw();
+  }
   function tick(now){
-    frame=0;
-    const dt=last?Math.min(.06,(now-last)/1000):0;
+    const delta=last?Math.min(.07,(now-last)/1000):0;
+    time+=delta;
     last=now;
-    draw(dt);
+    draw();
     frame=requestAnimationFrame(tick);
   }
   function play(){
@@ -80,51 +84,53 @@
     toggle.setAttribute('aria-label',toggle.title);
     toggle.classList.toggle('play',paused);
   }
-  function limitDepth(c,depth){
-    return clamp(depth,c.h/2-height*.32+12,height*.21-c.h/2-5);
+  function settle(c){
+    c.anchor=c.x;
+    c.offset=Math.sin(time*(c===craft[0] ? .41 : .35)+c.phase)*.045;
   }
   function move(c,x,depth){
-    c.x=clamp(x,c.w/2+3,width-c.w/2-3);
-    if(c===controls[1])c.depth=limitDepth(c,depth);
-    draw(0);
+    c.anchor=clamp(x,c.width/2/w+.03,.97-c.width/2/w);
+    if(c===craft[1])c.depth=clamp(depth,.63,.82);
+    draw();
   }
-
-  controls.forEach((c,i)=>{
+  craft.forEach((c,index)=>{
     const el=c.el;
     el.addEventListener('pointerdown',e=>{
       if(!e.isPrimary||e.button!==0)return;
       c.moved=false;
-      c.drag={x:e.clientX,y:e.clientY,left:c.x,depth:c.depth||0};
+      settle(c);
+      c.drag={x:e.clientX,y:e.clientY,left:c.x,depth:c.depth};
       el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove',e=>{
       if(!c.drag||!el.hasPointerCapture(e.pointerId))return;
       const dx=e.clientX-c.drag.x,dy=e.clientY-c.drag.y;
       if(Math.hypot(dx,dy)>5)c.moved=true;
-      if(c.moved)move(c,c.drag.left+dx,c.drag.depth+dy);
+      if(c.moved)move(c,c.drag.left+dx/w,c.drag.depth+dy/h);
     });
     for(const event of ['pointerup','pointercancel','lostpointercapture']){
-      el.addEventListener(event,()=>c.drag=null);
+      el.addEventListener(event,()=>{
+        if(c.drag)settle(c);
+        c.drag=null;
+      });
     }
-    el.addEventListener('click',e=>{if(!e.detail||!c.moved)openProject(i)});
+    el.addEventListener('click',e=>{if(!e.detail||!c.moved)openProject(index)});
     el.addEventListener('focus',()=>{
-      c.focus=el.matches(':focus-visible');
-      if(c.focus)move(c,c.x,c.depth||0);
+      if(el.matches(':focus-visible')){settle(c);c.focus=true}
     });
-    el.addEventListener('blur',()=>c.focus=false);
+    el.addEventListener('blur',()=>{
+      if(c.focus)settle(c);
+      c.focus=false;
+    });
     el.addEventListener('keydown',e=>{
-      const delta={ArrowLeft:[-18,0],ArrowRight:[18,0],ArrowUp:[0,-9],ArrowDown:[0,9]}[e.key];
+      const delta={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
       if(!delta)return;
       e.preventDefault();
       c.focus=true;
-      move(c,c.x+delta[0],(c.depth||0)+delta[1]);
+      move(c,c.x+delta[0]/w,c.depth+delta[1]/h);
     });
   });
-  toggle.onclick=()=>{
-    paused=!paused;
-    if(paused)for(const c of controls)move(c,c.x,c.depth||0);
-    play();
-  };
+  toggle.onclick=()=>{paused=!paused;play()};
   reduced.addEventListener('change',()=>{paused=reduced.matches;play()});
   document.addEventListener('visibilitychange',play);
   document.addEventListener('languagechange',play);
