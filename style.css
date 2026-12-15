@@ -41,57 +41,135 @@ html[lang=id] #language [lang=id],html[lang=en] #language [lang=en]{color:var(--
 #menu,#theme svg+svg,.dark #theme svg:first-child,#motion svg+svg,#motion.play svg:first-child{display:none}
 .dark #theme svg+svg,#motion.play svg+svg{display:block}
 
-/* Profile */
-.hero{display:grid;grid-template-columns:46% 1fr;gap:5%;align-items:center;padding:clamp(46px,5vw,74px) 0 clamp(56px,5.5vw,82px)}
-.identity{gap:17px}
-.photo{width:79px;height:79px;flex:none;border-radius:50%;overflow:hidden;isolation:isolate;background:var(--foam)}
+/* A single centered introduction leads into the full-bleed waterline. */
+.hero{padding:clamp(28px,4svh,54px) 0 0;text-align:center}
+.intro{margin:auto}
+.photo{width:clamp(84px,10.5svh,110px);aspect-ratio:1;margin:0 auto;border-radius:50%;position:relative;isolation:isolate;background:var(--foam);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line)}
 .photo:has(.original){background:#e0efff}
-.photo:has([hidden]){visibility:hidden}
-#portrait{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.monogram{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:var(--accent);color:var(--contrast)}
+.monogram svg{width:56%;transform:translateX(-2%)}
+.photo:has(img:not([hidden])) .monogram{opacity:0}
+#portrait{width:100%;height:100%;object-fit:cover;object-position:50% 28%;border-radius:inherit}
 #portrait.original{mix-blend-mode:multiply}
-.role{font-size:17px;font-weight:660;letter-spacing:-.025em}
-.location{gap:5px;margin-top:4px;font-size:14px;color:var(--dim)}
-.location svg{width:15px;color:var(--accent)}
-h1{font-size:clamp(58px,6.7vw,90px);font-weight:680;line-height:.99;letter-spacing:-.066em;margin:25px 0 21px}
-h1 span{color:var(--accent)}
-.intro p{font-size:clamp(16px,1.32vw,18px);max-width:30em;line-height:1.62;letter-spacing:-.012em;text-wrap:pretty}
-.actions{gap:12px;flex-wrap:wrap;margin-top:30px}
-.actions a{justify-content:center;gap:12px;height:48px;padding:0 21px;border-radius:8px;border:1px solid var(--line);font-size:15px;font-weight:630;transition:background .2s,border-color .2s}
+.hero h1{font-size:clamp(54px,5.75vw,82px);font-weight:690;line-height:1.05;letter-spacing:-.066em;margin:20px 0 13px;text-wrap:balance}
+.hero h1>span{display:inline-block}
+.period{color:var(--accent)}
+.identity,.intro .actions{justify-content:center}
+.identity{gap:16px;line-height:1.4}
+.role{font-size:clamp(17px,1.4vw,20px);font-weight:640;letter-spacing:-.025em;color:var(--accent)}
+.location{gap:5px;font-size:15px;color:var(--dim);border-left:1px solid var(--line);padding-left:16px}
+.location svg{width:15px}
+.intro p{font-size:clamp(16px,1.32vw,18px);max-width:40em;margin:15px auto 0;line-height:1.58;letter-spacing:-.01em;text-wrap:balance}
+.actions{gap:12px;flex-wrap:wrap;margin-top:24px}
+.actions a{justify-content:center;gap:13px;height:47px;padding:0 22px;border-radius:9px;border:1px solid var(--line);font-size:15px;font-weight:630;transition:background .2s,border-color .2s,transform .2s}
 .actions a:first-child{color:var(--contrast);background:var(--accent);border-color:var(--accent)}
-.actions a:hover{border-color:var(--accent);background:var(--paper)}
+.actions a:hover{border-color:var(--accent);background:var(--paper);transform:translateY(-2px)}
 .actions a:first-child:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .actions svg{width:17px;stroke-width:1.9}
 
-/* Interactive marine illustration */
-.sea{position:relative;color:var(--marine);container-type:inline-size;isolation:isolate}
-.board{position:relative;width:100%;aspect-ratio:1.29;overflow:hidden}
-.board:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--dots) .85px,transparent 1px) center/19px 19px;mask-image:radial-gradient(ellipse,#0009 18%,transparent 76%)}
-.waterline{position:absolute;inset:0;width:100%;height:100%;stroke:var(--wave);stroke-width:1.4;mask-image:linear-gradient(to right,transparent,#000 12% 88%,transparent)}
-.swell{opacity:.36;stroke-width:1}
-.ripple{opacity:.6;stroke-width:1}
-.ocean{stroke:none}
-.craft{position:absolute;top:0;left:0;touch-action:none;user-select:none;cursor:grab;will-change:transform;border-radius:14px}
+/* The intro never blocks navigation. Fragment links skip the sequence. */
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes seal{0%{opacity:0;transform:scale(.82)}100%{opacity:1;transform:scale(1)}}
+@keyframes reveal-photo{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
+@keyframes dissolve{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.7)}}
+@keyframes unfold{
+ from{opacity:0;clip-path:inset(0 48% 0 48%);transform:translateY(18px)}
+ 38%{opacity:1}
+ to{opacity:1;clip-path:inset(0);transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .entering .photo{animation:seal .44s cubic-bezier(.2,.7,.2,1) both}
+ .entering .photo:has(img:not([hidden])) .monogram{animation:dissolve .19s .31s both}
+ .entering #portrait{animation:reveal-photo .44s .5s cubic-bezier(.18,.73,.18,1) both}
+ .entering .hero h1>span,.entering .identity,.entering .intro p,.entering .intro .actions,.entering .controls{animation:appear .62s cubic-bezier(.19,.78,.18,1) both}
+ .entering .hero h1>span:nth-child(1){animation-delay:.23s}
+ .entering .hero h1>span:nth-child(2){animation-delay:.32s}
+ .entering .hero h1>span:nth-child(3){animation-delay:.41s}
+ .entering .identity{animation-delay:.53s}
+ .entering .intro p{animation-delay:.65s}
+ .entering .intro .actions{animation-delay:.75s}
+ .entering .board{animation:unfold 1.06s .96s cubic-bezier(.24,.7,.17,1) both}
+ .entering .controls{animation-delay:1.5s}
+}
+
+/* The coast is drawn in independent layers to preserve the scale of the vessels. */
+.sea{
+ --sky:#e9f6ff;--far:#d9ebfa;--near:#c3def6;--shore:#a6caed;--beacon:#6498cd;--land:#8ab5e0;
+ --tower:#f7fcff;--lamp:#c6e8ff;--surface:#c9eaff;--light:#fff;--ocean:#aed8fc;--deep:#98c8f7;
+ --dune:#90c1f0;--reef:#82b4e7;--plants:#659cd5;--hull:#f9fcff;--fish:#5996d0;
+ --horizon:40%;color:var(--marine);position:relative;margin-top:2px
+}
+.dark .sea{
+ --sky:#132e51;--far:#1a385a;--near:#214970;--shore:#285479;--beacon:#528bc1;--land:#31618c;
+ --tower:#b4d6fd;--lamp:#e4faff;--surface:#154575;--light:#498cc8;--ocean:#0e325c;--deep:#071e3a;
+ --dune:#081c35;--reef:#06172b;--plants:#030f21;--hull:#0d2644;--fish:#32689f
+}
+.board{position:relative;isolation:isolate;width:100%;height:clamp(322px,40svh,450px);background:linear-gradient(var(--sky) var(--horizon),var(--ocean) var(--horizon));overflow:hidden;user-select:none}
+.board svg:not(.craft svg){pointer-events:none}
+.sky{position:absolute;inset:0 0 auto;height:var(--horizon);background:linear-gradient(to bottom,var(--bg),var(--sky))}
+.sky svg,.waterline,.bed,.plants,.shoal{position:absolute;stroke:none}
+.horizon{bottom:0;left:0;width:100%;height:93%}
+.far{fill:var(--far)}.near{fill:var(--near)}
+.port{bottom:0;left:0;width:clamp(162px,21vw,335px);max-height:92%;fill:currentColor;color:var(--shore)}
+.coast{bottom:0;right:0;width:clamp(160px,17.5vw,300px);max-height:100%}
+.sky .birds{width:clamp(68px,7vw,102px);stroke:var(--beacon);stroke-width:2.3;left:19%;top:13%;animation:glide 15s ease-in-out infinite alternate}
+.moon{display:none}
+.dark .moon{display:block;position:absolute;left:15%;top:12%;width:30px;height:30px;border-radius:50%;background:#ddecff;box-shadow:0 0 22px 6px #c2e3ff30}
+.dark .sky:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 73% 40%,#bcdcff 1px,transparent 1.5px) 0 0/237px 78px,radial-gradient(circle at 13% 61%,#bcdcff .8px,transparent 1.3px) 0 0/167px 93px;opacity:.45;mask-image:linear-gradient(transparent,#000 33%,transparent 80%)}
+.dark .sky:after{content:"";position:absolute;bottom:min(78%,calc(clamp(160px,17.5vw,300px) * .48));right:calc(clamp(160px,17.5vw,300px) * .372);width:30%;height:53%;transform-origin:right center;clip-path:polygon(0 0,100% 48%,100% 52%,0% 100%);background:linear-gradient(90deg,transparent,#e4faff52);animation:sweep 8s ease-in-out infinite alternate}
+.waterline{inset:0;width:100%;height:100%;overflow:hidden}
+.swell{fill:var(--deep);opacity:.7}
+.surface{stroke:var(--wave);stroke-width:1.7}
+.ripple{stroke:var(--light);stroke-width:1.45;opacity:.8}
+.rays{stroke:none;animation:caustics 9s ease-in-out infinite alternate;transform-origin:50% var(--horizon)}
+.bed{inset:auto 0 0;width:100%;height:24%}
+.plants{bottom:-1px;width:clamp(185px,20vw,350px);max-height:33%;fill:var(--plants)}
+.west{left:0}
+.east{right:0;transform:scaleX(-1)}
+.shoal{width:clamp(76px,8.7vw,126px);left:32%;bottom:16%;fill:var(--fish);opacity:.64;animation:cruise 35s linear infinite}
+.craft{position:absolute;top:0;left:0;touch-action:none;cursor:grab;will-change:transform;border-radius:10px}
 .craft:active{cursor:grabbing}
-.craft svg{width:100%;height:auto;overflow:visible;pointer-events:none;stroke-width:1.62}
-#usv{width:44%;transform-origin:50% 87%}
-#rov{width:35%}
-.craft .wake{stroke-width:1.2;opacity:.64}
+.craft svg{width:100%;height:auto;overflow:visible;pointer-events:none;stroke-width:1.6}
+.craft .hull,.craft .bow{transform-origin:50% 50%}
+
+#usv{width:clamp(175px,16.25vw,255px);transform-origin:50% 86%}
+#rov{width:clamp(140px,12.75vw,207px)}
+.craft .wake{stroke-width:1.2;opacity:.66}
 .craft:hover .hull,.craft:focus-visible .hull{color:var(--accent)}
-.legend{position:absolute;right:66%;text-align:right;pointer-events:none;white-space:nowrap;font-size:clamp(14px,3.5cqw,20px);color:var(--ink);line-height:1.15;font-weight:650;letter-spacing:-.035em}
-.legend small{display:block;font:600 clamp(10px,2.25cqw,12px) ui-monospace,monospace;letter-spacing:.12em;margin-bottom:5px;color:var(--accent)}
-.legend.top{bottom:74%}
-.legend.bottom{bottom:28%}
-.legend.right{left:66%;right:auto;text-align:left}
-.legend:before{content:"";position:absolute;top:78%;left:calc(100% + 12px);width:calc(var(--reach) - 12px);height:1px;background:var(--leader)}
-.legend:after{content:"";position:absolute;top:calc(78% - 2px);left:calc(100% + var(--reach));width:5px;height:5px;border-radius:50%;background:var(--wave)}
-.legend.right:before{right:calc(100% + 12px);left:auto}
-.legend.right:after{right:calc(100% + var(--reach));left:auto}
-.legend.top.crowded{bottom:79%}
-.legend.bottom.crowded{bottom:43%}
-.legend.crowded:before,.legend.crowded:after{display:none}
-.controls{justify-content:center;gap:9px;color:var(--dim);font-size:12px}
-#motion{width:36px;height:36px;color:var(--accent);border:1px solid var(--line)}
-#motion svg{width:15px;stroke-width:2.4}
+.craft .foam-trail{stroke:var(--light);stroke-width:1.95;stroke-dasharray:47 6 30 11;animation:wake 2s linear infinite}
+.sonar{stroke-width:1.55;stroke:var(--wave)}
+.dark .sonar{stroke:var(--marine)}
+.sonar path{animation:echo 3s linear infinite;opacity:0}
+.sonar path:nth-child(2){animation-delay:.36s}
+.sonar path:last-child{animation-delay:.72s}
+.bubbles{stroke:var(--light);stroke-width:1.4}
+.bubbles circle{animation:drift 3.8s ease-out infinite;opacity:0}
+.bubbles circle:nth-child(2){animation-delay:-1.3s}
+.bubbles circle:last-child{animation-delay:-2.6s}
+.legend{display:flex;flex-direction:column;position:absolute;top:0;left:0;gap:3px;pointer-events:none;white-space:nowrap;font-size:17px;color:var(--ink);line-height:1.18;font-weight:660;letter-spacing:-.03em;text-shadow:0 0 14px var(--sky);will-change:transform}
+.legend small{font:600 11px ui-monospace,monospace;letter-spacing:.13em;color:var(--marine)}
+.legend:before,.legend:after{content:"";position:absolute;background:currentColor;opacity:.59}
+.legend:before{width:34px;height:1px;right:calc(100% + 10px);top:67%}
+.legend:after{width:5px;height:5px;border-radius:50%;right:calc(100% + 44px);top:calc(67% - 2px)}
+.legend.left{text-align:right}
+.legend.left:before{left:calc(100% + 10px)}
+.legend.left:after{left:calc(100% + 44px)}
+
+.controls{justify-content:space-between;min-height:62px;color:var(--dim);font-size:13px}
+.controls div,.tips{display:flex;align-items:center;gap:6px}
+.tips{gap:9px}
+.tips svg{width:18px}
+.controls button{color:var(--accent)}
+.controls button svg{width:18px;stroke-width:2}
+#motion svg{width:16px;stroke-width:2.5}
+@keyframes glide{from{transform:translate(0,0) scale(.78)}to{transform:translate(12vw,-6px) scale(1)}}
+@keyframes sweep{from{transform:translateY(50%) rotate(-6deg);opacity:.3}to{transform:translateY(50%) rotate(8deg);opacity:1}}
+@keyframes caustics{from{transform:skewX(-4deg);opacity:.38}to{transform:skewX(6deg);opacity:.75}}
+@keyframes cruise{0%{transform:translate(0,0)}28%{transform:translate(-27vw,-16px)}44%{transform:translate(-48vw,4px)}44.1%{transform:translate(72vw,0)}70%{transform:translate(41vw,4px)}100%{transform:translate(0,0)}}
+@keyframes echo{0%,65%,100%{opacity:0}18%{opacity:.93}}
+@keyframes wake{to{stroke-dashoffset:94}}
+@keyframes drift{0%{opacity:0;transform:translate(0,0)}16%{opacity:.97}100%{opacity:0;transform:translate(37px,-64px)}}
+.sea.still .board *,.sea.still .sky:after{animation-play-state:paused}
 
 /* Project archive */
 .block{border-top:1px solid var(--line);padding:64px 0}
@@ -158,24 +236,25 @@ dialog::backdrop{background:#041934a8}
 .files small{margin-left:auto;color:var(--accent);white-space:nowrap;font-weight:600}
 .files img{width:60px;height:56px;object-fit:cover}
 
-@media(min-width:981px) and (max-height:810px){
- .hero{padding:42px 0 52px}
- .photo{width:68px;height:68px}
- h1{font-size:clamp(60px,6vw,79px);margin:18px 0}
- .intro p{font-size:17px}
- .actions{margin-top:24px}
- .board{aspect-ratio:1.4}
+@media(min-width:761px) and (max-height:810px){
+ header .wrap{height:66px}
+ .hero{padding-top:26px}
+ .photo{width:72px}
+ .hero h1{font-size:clamp(54px,5.2vw,70px);margin:15px 0 10px}
+ .intro p{font-size:17px;margin-top:11px}
+ .actions{margin-top:19px}.actions a{height:44px}
+ .board{height:clamp(282px,39svh,316px)}
+ #usv{width:min(17vw,201px)}
+ #rov{width:min(14vw,163px)}
+ .controls{min-height:54px}
 }
 @media(max-width:1000px){
  .wrap{width:90%}nav{gap:22px}#language{margin-left:21px}
- .hero{grid-template-columns:48% 1fr;gap:2%}
- .photo{width:68px;height:68px}
- .actions{gap:9px}.actions a{font-size:14px;padding:0 15px;gap:8px}
- .board{aspect-ratio:1.13}
- .controls{font-size:11px;gap:6px}
+ .actions{gap:10px}.actions a{font-size:14px;padding:0 18px;gap:9px}
  .columns{grid-template-columns:30% 1fr}
  #grid{grid-template-columns:1fr 1fr}
  .row{align-items:start;flex-direction:column;gap:5px}
+ .legend{font-size:15px}
 }
 @media(max-width:760px){
  html{scroll-padding-top:66px}
@@ -186,14 +265,26 @@ dialog::backdrop{background:#041934a8}
  #menu{display:flex}
  nav{display:none;position:absolute;top:58px;right:0;min-width:185px;padding:9px 22px;border-radius:12px;border:1px solid var(--line);background:var(--bg);box-shadow:0 10px 32px #08152512}
  nav.open{display:grid;gap:0}
- .hero{display:block;padding:35px 0 30px}
- h1{font-size:clamp(54px,13.8vw,72px);margin:21px 0 16px}
- .intro p{max-width:36em;line-height:1.56}
- .identity{gap:13px}.role{font-size:16px}.location{font-size:13px}
- .actions{margin-top:22px;gap:12px}.actions a{height:46px;padding:0 18px}
- .sea{max-width:480px;margin:20px auto 0}
- .board{aspect-ratio:1.46}
- .controls{font-size:12px;gap:8px}
+ .hero{padding-top:32px}
+ .photo{width:80px}
+ .hero h1{font-size:clamp(40px,8.45vw,56px);margin:18px 0 12px}
+ .intro p{max-width:35em;font-size:16px;line-height:1.54;margin-top:13px}
+ .identity{gap:12px}.role{font-size:16px}.location{font-size:14px;padding-left:12px}
+ .actions{margin-top:22px}.actions a{height:45px;padding:0 17px}
+ .sea{margin-top:14px}
+ .board{height:clamp(260px,33svh,315px)}
+ #usv{width:clamp(128px,26vw,162px)}
+ #rov{width:clamp(106px,21vw,141px)}
+ .coast{width:128px}.port{width:126px}
+ .sky .birds{width:55px;left:16%}
+ .dark .sky:after{right:48px;bottom:61px}
+ .dark .moon{width:22px;height:22px;left:8%;top:14%}
+ .plants{width:133px}
+ .bed{height:20%}
+ .shoal{width:59px;bottom:17%}
+ .controls{min-height:57px;font-size:12px}
+ .controls div{gap:0}
+ .board .legend{font-size:14px}
  .block,#proyek{padding:38px 0 44px}
  .columns{display:block}.columns h2{margin-bottom:26px}
  h3{font-size:21px}p{font-size:16px}
@@ -211,22 +302,34 @@ dialog::backdrop{background:#041934a8}
 @media(max-width:540px){
  #grid{grid-template-columns:1fr}
  .wrap{width:89%}
- .photo{width:61px;height:61px}
- .intro p{font-size:15.5px}
+ .hero h1{font-size:clamp(42px,12.4vw,55px);max-width:6.6em;margin-inline:auto;line-height:1.01}
+ .photo{width:74px}
+ .identity{flex-direction:column;gap:4px}.role{font-size:16px}
+ .location{font-size:13px;border:0;padding:0}
+ .intro p{font-size:15px}
  .actions a{font-size:14px;gap:9px;padding:0 15px}
- .board{aspect-ratio:1.35}
- .legend{font-size:14px}
- .legend small{margin-bottom:3px}
+ .coast{width:100px}.port{width:89px}.sky .birds{width:37px;top:28%;left:6%}
+ .dark .sky:after{bottom:48px;right:37px}
+ .plants{width:90px}
+ .sky .horizon{height:66%}
+ .board .legend{flex-direction:row;align-items:baseline;gap:6px;font-size:13px}
+ .board .legend small{font-size:10px;letter-spacing:.04em}
+ .board .legend:before,.board .legend:after{display:none}
+ .sea{margin-top:12px}
  .controls{font-size:11px}
+ .tips{gap:6px}
+ .tips svg{width:15px}
 }
 @media(max-width:375px){
- .wrap{width:90%}
- .actions{gap:8px}.actions a{font-size:13px;padding:0 10px;gap:7px}
- .identity{gap:10px}.role{font-size:clamp(13px,4vw,15px)}
- h1{font-size:14vw}
- .legend{font-size:12px}
- .controls{font-size:10px}
+ .wrap{width:91%}
+ .actions{gap:8px}.actions a{font-size:13px;padding:0 11px;gap:7px}
+ .hero{padding-top:26px}
+ .photo{width:65px}
+ .intro p{font-size:14px}
+ #usv{width:116px}#rov{width:97px}
+ .controls{font-size:10.5px}
+ .tips svg{display:none}
  .bottom-line{font-size:11px}
 }
 @media(max-height:485px){header{position:relative}html{scroll-padding-top:0}.story>img{height:140px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}#replay{display:none}}
