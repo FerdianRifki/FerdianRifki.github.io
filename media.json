@@ -1,0 +1,14 @@
+---
+layout: null
+---
+[
+{%- assign printed = false -%}
+{%- for item in site.static_files -%}
+  {%- assign folder = item.path | slice: 0,7 -%}
+  {%- if folder == '/media/' or item.path == '/CV-Ferdian.pdf' or item.path == '/CV-Ferdian-EN.pdf' -%}
+    {%- if printed -%},{%- endif -%}
+    {{ item.path | jsonify }}
+    {%- assign printed = true -%}
+  {%- endif -%}
+{%- endfor -%}
+]

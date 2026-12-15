@@ -1,18 +1,60 @@
 const projects=[
-[64,'Navikara Smart Life Buoy','Saya merancang pelampung penyelamat berbentuk U dari komposit fiberglass. Empat pendorong T200 memungkinkan pelampung bergerak ke berbagai arah. Dalam pengujian, Navikara menarik beban 83,10 kg dengan kecepatan stabil 0,38 m/s. Jangkauan kendali nirkabel mencapai 172,94 m dalam kondisi tanpa penghalang.'],
-[57,'Mini eROV V1','Untuk inspeksi bagian dalam pipa, saya merancang robot ringkas dengan tujuh pendorong. Kamera navigasi berada di balik kubah transparan di ujung tabung kedap air. Konfigurasi pendorong membantu pilot menjaga arah di ruang sempit.'],
-[40,'eAUV 2024 V2.1','Bersama tim EMOSVER PENS, saya mengembangkan robot bawah air otonom untuk KRBAI 2024. Saya merancang dudukan dua kamera dan mekanisme pelepas muatan, serta menata tabung elektronik dan baterai agar robot tetap seimbang.'],
-[46,'ASV Pemantau Tumpahan Minyak','Pada proyek PKM-KC 2024, saya merancang kapal katamaran untuk memantau tumpahan minyak. Dua lambung menopang perangkat pemantauan, sementara susunan pendorong memungkinkan kapal bergerak menyamping tanpa perlu memutar haluan.'],
-[29,'Panel Denford Micromill','Saya menata catu daya, driver motor stepper dan terminal di dalam boks kontrol mesin CNC Denford Micromill. Saya menempatkan kipas di dekat komponen penghasil panas dan memasang terminal pada rel DIN agar teknisi mudah menjangkau kabel.'],
-[60,'Tuas Kendali Kereta Cepat','Saya membuat prototipe tuas dengan mekanisme roda gigi yang memberi tahanan saat tuas digerakkan. Saya membagi rumah tuas menjadi beberapa bagian agar mudah dicetak dengan printer 3D FDM, dirakit, dan dibongkar kembali.']
+ [
+  64,
+  "Navikara Smart Life Buoy",
+  "Saya mengembangkan pelampung penyelamat berbentuk U agar tim SAR dapat mengarahkannya kepada korban dari jarak jauh. Lambung komposit fiberglass dilengkapi empat pendorong T200 yang memungkinkan gerak ke berbagai arah. Pada uji lapangan, Navikara menarik beban 83,10 kg dengan kecepatan stabil 0,38 m/s. Dalam pengujian terpisah, jangkauan kendali mencapai 172,94 m tanpa penghalang."
+ ],
+ [
+  57,
+  "Mini eROV V1",
+  "Untuk inspeksi bagian dalam pipa, saya merancang robot bawah air dengan tujuh pendorong di sekeliling tabung elektronik kedap air. Susunan pendorong membantu pilot mempertahankan arah di ruang sempit. Kubah transparan di bagian depan melindungi kamera navigasi sekaligus menjaga bidang pandangnya."
+ ],
+ [
+  40,
+  "eAUV 2024 V2.1",
+  "Bersama tim EMOSVER PENS, saya mengembangkan robot bawah air otonom untuk Kontes Robot Bawah Air Indonesia 2024. Saya merancang dudukan dua kamera untuk navigasi visual dan mekanisme pelepas muatan. Penempatan baterai serta tabung elektronik memperhitungkan distribusi massa agar robot tetap seimbang saat bermanuver."
+ ],
+ [
+  46,
+  "ASV Pemantau Tumpahan Minyak",
+  "Dalam program PKM-KC 2024, saya merancang katamaran untuk pemantauan tumpahan minyak. Empat pendorong dalam konfigurasi X memungkinkan kapal bergeser ke samping tanpa mengubah arah haluan. Saya menempatkan perangkat navigasi dan komunikasi di atas garis air untuk melindunginya dari percikan."
+ ],
+ [
+  29,
+  "Panel Kontrol Denford Micromill",
+  "Saya merancang tata letak panel kontrol mesin CNC Denford Micromill dengan mempertimbangkan ruang pemasangan, pendinginan, dan akses perawatan. Saya menempatkan kipas di dekat penggerak motor stepper dan memasang terminal pada rel DIN agar teknisi dapat memeriksa sambungan kabel dengan mudah."
+ ],
+ [
+  60,
+  "Prototipe Tuas Kendali Kereta Cepat",
+  "Saya mengembangkan prototipe tuas kendali dengan mekanisme roda gigi yang memberikan tahanan mekanis saat tuas digerakkan. Saya membagi rumah tuas menjadi beberapa bagian agar setiap komponen dapat dicetak dengan metode FDM dan dilepas secara terpisah saat pengujian."
+ ]
 ];
 const english=[
- ['Navikara Smart Life Buoy','I designed a U-shaped fiberglass rescue buoy with four T200 thrusters for movement in any direction. In field tests, Navikara towed an 83.10 kg load at a steady 0.38 m/s. The wireless link reached 172.94 m with a clear line of sight.'],
- ['Mini eROV V1','I designed a compact, seven-thruster vehicle to inspect the inside of pipes. A transparent dome protects the navigation camera at the front of the watertight cylinder. The thruster layout helps the pilot hold a steady heading in tight spaces.'],
- ['eAUV 2024 V2.1','I worked with the EMOSVER team at PENS on an autonomous underwater vehicle for KRBAI 2024. I designed a dual-camera mount and a payload release mechanism, then positioned the battery and electronics cylinders to balance the vehicle.'],
- ['Oil Spill Monitoring ASV','For the 2024 PKM-KC project, I designed a catamaran for oil spill monitoring. Its twin hulls support the monitoring equipment, and the thruster layout lets the vessel move sideways while keeping its heading.'],
- ['Denford Micromill Control Panel','I arranged the power supply, stepper motor drivers and terminals inside a compact CNC control enclosure. I positioned fans near heat sources and used DIN rail terminals to make the wiring easier to service.'],
- ['High-Speed Train Control Lever','I prototyped a lever with a gear mechanism that gives the operator tactile resistance. I split the housing into parts that are easy to print on an FDM printer, assemble and remove.']
+ [
+  "Navikara Smart Life Buoy",
+  "I developed a U-shaped rescue buoy that search and rescue teams can steer remotely. Four T200 thrusters allow the fiberglass hull to move in any direction. In field trials, Navikara towed 83.10 kg at a steady 0.38 m/s. A separate line-of-sight test established a wireless control range of 172.94 m."
+ ],
+ [
+  "Mini eROV V1",
+  "I designed a compact, remotely operated vehicle for internal pipe inspections. Seven thrusters arranged around the watertight electronics cylinder help the pilot hold a steady heading in confined spaces. A transparent dome protects the forward camera while preserving its field of view."
+ ],
+ [
+  "eAUV 2024 V2.1",
+  "I worked with the EMOSVER team at PENS on an autonomous vehicle for the 2024 Indonesian Underwater Robot Contest. I designed a dual-camera mount for visual navigation and a payload release mechanism. I positioned the battery and electronics cylinders to balance the vehicle during maneuvers."
+ ],
+ [
+  "Oil Spill Monitoring ASV",
+  "For a 2024 PKM-KC research project, I designed a catamaran to monitor oil spills. Four thrusters in an X configuration allow the vessel to move sideways while maintaining its heading. I mounted the navigation and communications equipment above the waterline to protect it from spray."
+ ],
+ [
+  "Denford Micromill Control Panel",
+  "I designed the layout of a Denford Micromill CNC control enclosure to fit the available space while allowing airflow and service access. I placed fans near the stepper motor drivers and mounted the terminals on DIN rails so technicians could inspect the wiring easily."
+ ],
+ [
+  "High-Speed Train Control Lever",
+  "I developed a control lever prototype with a gear mechanism that provides tactile resistance as the operator moves the lever. I divided the housing into modules so each part could be 3D printed using FDM and removed individually during testing."
+ ]
 ];
 const $=s=>document.querySelector(s);
 const modal=$('dialog');
@@ -46,6 +88,7 @@ function display(i){
  $('dialog img').src=id+'.webp';
  $('dialog img').alt=name;
  $('dialog p').textContent=desc;
+ renderFiles(routes[i],$(".story .files"));
  if(!modal.open)modal.showModal();
  $('.story').scrollTop=0;
 }
@@ -155,7 +198,7 @@ for(const el of document.querySelectorAll('.craft')){
   const top=el.id==='usv',mid=board.clientHeight/2;
   const left=Math.min(0,tag.offsetLeft),right=Math.max(el.offsetWidth,tag.offsetLeft+tag.offsetWidth);
   el.style.left=clamp(x,16-left,board.clientWidth-right-16)+'px';
-  el.style.top=clamp(y,top?9:mid+15,(top?mid:mid*2)-el.offsetHeight-11)+'px';
+  if(!top)el.style.top=clamp(y,mid+10,mid*2-el.offsetHeight-8)+'px';
  }
  el.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;
@@ -176,10 +219,35 @@ for(const el of document.querySelectorAll('.craft')){
  new ResizeObserver(()=>{el.style.left='';el.style.top=''}).observe(board);
 }
 
-// The pre-rendered water texture stays still. Animate only small foreground elements.
-for(let i=0;i<14;i++){
- const bubble=document.createElement('i');
- bubble.className='bubble';
- bubble.style.cssText='left:'+(10+Math.random()*82)+'%;width:'+(2+Math.random()*5)+'px;animation-delay:-'+Math.random()*10+'s;animation-duration:'+(6+Math.random()*7)+'s';
- $('.board').append(bubble);
+// Attach approved media formats only. File names are plain text, never HTML.
+var mediaList;
+function renderFiles(folder,container){
+ container.replaceChildren();
+ for(const file of mediaList||[]){
+  if(file.folder!==folder)continue;
+  const a=document.createElement('a');
+  a.href=file.url;a.target='_blank';a.rel='noopener';
+  if(file.type!=='pdf'){
+   const image=new Image();
+   image.loading='lazy';image.alt='';image.src=file.url;
+   a.append(image);
+  }
+  const title=document.createElement('span'),format=document.createElement('small');
+  title.textContent=file.name;
+  format.textContent=file.type.toUpperCase();
+  a.append(title,format);
+  container.append(a);
+ }
 }
+window.portfolioFiles.then(files=>{
+ mediaList=files;
+ const portrait=files.find(f=>f.folder==='profil');
+ if(portrait){
+  const img=$('#portrait');
+  img.onload=()=>img.hidden=false;
+  img.src=portrait.url;
+ }
+ renderFiles('dokumen',$('#resources .files'));
+ $('#resources').hidden=!$('#resources .files').childElementCount;
+ if(modal.open)renderFiles(routes[current],$('.story .files'));
+}).catch(()=>{});
