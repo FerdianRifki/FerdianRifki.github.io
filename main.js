@@ -16,27 +16,87 @@ const english=[
 ];
 const $=s=>document.querySelector(s);
 const modal=$('dialog');
+const routes=['navikara','mini-erov','eauv','asv','micromill','lever'];
+const notes=[
+ ['Pelampung penyelamat dengan empat pendorong','Rescue buoy with four thrusters'],
+ ['Robot inspeksi untuk ruang sempit','Inspection robot for confined spaces'],
+ ['Navigasi dua kamera dan pelepas muatan','Dual-camera navigation and payload release'],
+ ['Katamaran dengan kendali gerak menyamping','Catamaran with lateral control'],
+ ['Tata letak dan pendinginan panel CNC','CNC panel layout and cooling'],
+ ['Mekanisme roda gigi dan rumah cetak 3D','Gear mechanism and 3D-printed housing']
+];
+let current=0;
 function gallery(en){
  $('#grid').replaceChildren();
- projects.forEach(([id,title,copy],i)=>{
-  const [name,desc]=en?english[i]:[title,copy];
+ projects.forEach(([id,title],i)=>{
   const button=document.createElement('button');
-  button.innerHTML='<img loading="lazy" alt="" src="'+id+'.webp"><span aria-hidden="true"></span>'+name;
-  button.onclick=()=>{
-   $('#detail').textContent=name;
-   $('dialog img').src=id+'.webp';
-   $('dialog img').alt=name;
-   $('dialog p').textContent=desc;
-   modal.showModal();modal.scrollTop=0;
-  };
+  button.setAttribute('aria-haspopup','dialog');
+  button.innerHTML='<img loading="lazy" alt="" src="'+id+'.webp"><span aria-hidden="true"></span>'+(en?english[i][0]:title)+'<small>'+notes[i][+en]+'</small>';
+  button.onclick=()=>openProject(i);
   $('#grid').append(button);
  });
 }
+function display(i){
+ current=i;
+ const [id,title,copy]=projects[i];
+ const en=document.documentElement.lang==='en';
+ const [name,desc]=en?english[i]:[title,copy];
+ $('#count').textContent=(en?'Project ':'Proyek ')+(i+1)+' / '+routes.length;
+ $('#detail').textContent=name;
+ $('dialog img').src=id+'.webp';
+ $('dialog img').alt=name;
+ $('dialog p').textContent=desc;
+ if(!modal.open)modal.showModal();
+ $('.story').scrollTop=0;
+}
+function openProject(i){
+ history.pushState({fromGallery:true},'','#project-'+routes[i]);
+ display(i);
+}
+function navigate(step){
+ const i=(current+step+routes.length)%routes.length;
+ history.replaceState(history.state,'','#project-'+routes[i]);
+ display(i);
+}
+function closeProject(){
+ if(history.state?.fromGallery)history.back();
+ else{
+  history.replaceState(null,'','#proyek');
+  modal.close();
+  $('#proyek').scrollIntoView();
+ }
+}
+function followRoute(){
+ const i=routes.findIndex(key=>location.hash==='#project-'+key);
+ if(i>=0)display(i);
+ else if(modal.open)modal.close();
+}
+window.addEventListener('hashchange',followRoute);
+$('#prev').onclick=()=>navigate(-1);
+$('#next').onclick=()=>navigate(1);
+$('#close').onclick=closeProject;
+modal.oncancel=e=>{e.preventDefault();closeProject()};
+modal.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();navigate(e.key==='ArrowRight'?1:-1);
+ }
+};
 modal.onclick=e=>{
  if(e.target!==modal)return;
  const r=modal.getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeProject();
 };
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduced.matches;
+function motion(){
+ $('.board').classList.toggle('paused',paused);
+ const en=document.documentElement.lang==='en';
+ const label=paused?(en?'Play animation':'Putar animasi'):(en?'Pause animation':'Jeda animasi');
+ $('#motion').setAttribute('aria-label',label);
+ $('#motion').title=label;
+}
+$('#motion').onclick=()=>{paused=!paused;motion()};
+reduced.onchange=()=>{paused=reduced.matches;motion()};
 const strings=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent,el.dataset.en]);
 function language(lang){
  const en=lang==='en';
@@ -47,14 +107,14 @@ function language(lang){
  $('#cv').href=en?'CV-Ferdian-EN.pdf':'CV-Ferdian.pdf';
  $('#theme').setAttribute('aria-label',en?'Toggle theme':'Ganti tema');
  $('dialog button').setAttribute('aria-label',en?'Close':'Tutup');
- for(const el of document.querySelectorAll('.craft'))el.setAttribute('aria-label',el.querySelector('img').alt+(en?', drag or use arrow keys':', seret atau gunakan tombol panah'));
- gallery(en);
+ for(const el of document.querySelectorAll('.craft'))el.setAttribute('aria-label',el.querySelector('img').alt+(en?', tap for details or move with arrow keys':', ketuk untuk detail atau geser dengan tombol panah'));
+ gallery(en);motion();
  try{localStorage.bahasa=lang}catch{}
 }
 document.querySelectorAll('.langs button').forEach(btn=>btn.onclick=()=>language(btn.lang));
 let lang='id';
 try{if(localStorage.bahasa==='en')lang='en'}catch{}
-language(lang);
+language(lang);followRoute();
 $('#theme').onclick=()=>{
  const dark=document.documentElement.classList.toggle('dark');
  try{localStorage.tema=dark?'gelap':'terang'}catch{}
@@ -64,8 +124,16 @@ function menu(open){
  $('#menu').setAttribute('aria-expanded',open);
 }
 document.addEventListener('click',e=>menu(!!e.target.closest('#menu')&&!$('nav').classList.contains('open')));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-$('.feature').onclick=()=>$('#grid button').click();
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('nav').classList.contains('open')){menu(false);$('#menu').focus()}
+});
+$('#menu').addEventListener('click',()=>{
+ if(!$('nav').classList.contains('open'))requestAnimationFrame(()=>$('nav a').focus());
+});
+$('header').addEventListener('focusout',e=>{
+ if(e.relatedTarget&&!$('header').contains(e.relatedTarget))menu(false);
+});
+$('.feature').onclick=()=>openProject(0);
 // Use the original CAD colors and let water show through the white backdrop.
 function draw(el){
  const img=el.querySelector('img'),canvas=el.querySelector('canvas');
@@ -82,7 +150,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 for(const el of document.querySelectorAll('.craft')){
  const img=el.querySelector('img'),tag=el.querySelector('.tag'),board=el.parentNode;
  img.decode().then(()=>draw(el)).catch(()=>{});
- let start;
+ let start,moved=false;
  function move(x,y){
   const top=el.id==='usv',mid=board.clientHeight/2;
   const left=Math.min(0,tag.offsetLeft),right=Math.max(el.offsetWidth,tag.offsetLeft+tag.offsetWidth);
@@ -90,69 +158,28 @@ for(const el of document.querySelectorAll('.craft')){
   el.style.top=clamp(y,top?9:mid+15,(top?mid:mid*2)-el.offsetHeight-11)+'px';
  }
  el.onpointerdown=e=>{
-  el.setPointerCapture(e.pointerId);start=[e.clientX-el.offsetLeft,e.clientY-el.offsetTop];
+  if(!e.isPrimary||e.button!==0)return;
+  moved=false;el.setPointerCapture(e.pointerId);start=[e.clientX-el.offsetLeft,e.clientY-el.offsetTop,e.clientX,e.clientY];
  };
- el.onpointermove=e=>{if(start&&el.hasPointerCapture(e.pointerId))move(e.clientX-start[0],e.clientY-start[1])};
+ el.onpointermove=e=>{
+  if(!start||!el.hasPointerCapture(e.pointerId))return;
+  if(Math.hypot(e.clientX-start[2],e.clientY-start[3])>5)moved=true;
+  if(moved)move(e.clientX-start[0],e.clientY-start[1]);
+ };
+ el.onclick=e=>{if(!moved||!e.detail)openProject(el.id==='usv'?0:1)};
  el.onlostpointercapture=()=>start=null;
  el.onkeydown=e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();return}
   const delta={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
   if(delta){e.preventDefault();move(el.offsetLeft+delta[0],el.offsetTop+delta[1])}
  };
  new ResizeObserver(()=>{el.style.left='';el.style.top=''}).observe(board);
 }
 
-// Render the two water layers once. Animate only the small surface ripples and bubbles.
-function ocean(){
- const canvas=$('.ocean'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
- const frame=ctx.createImageData(w,h),rgb=frame.data;
- let seed=612;
- const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
- const table=Float32Array.from({length:65536},rand);
- const smooth=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
- function noise(x,y){
-  const ix=Math.floor(x),iy=Math.floor(y),j=ix+iy*256;
-  const u=smooth(x-ix),v=smooth(y-iy);
-  return mix(mix(table[j&65535],table[(j+1)&65535],u),mix(table[(j+256)&65535],table[(j+257)&65535],u),v);
- }
- function surf(x,y){
-  const a=noise(x*3,y*2),b=noise(x*9,y*7);
-  return .44*noise(x*10+a*2,y*29+a*3)+.29*noise(x*19+b,y*54+a*6)+.18*noise(x*42+b*4,y*107+b*6)+.09*noise(x*109+a*9,y*246+b*11);
- }
- for(let i=0;i<w;i++){
-  const x=i/w;
-  const line=.49+.008*Math.sin(18*x)+.01*noise(9*x,0)+.004*noise(58*x,9)+.002*rand();
-  for(let j=0;j<h;j++){
-   const y=j/h,d=y-line,k=(j*w+i)*4;
-   let r,g,b;
-   if(d<0){
-    const wave=surf(x,y),light=Math.pow(1-x,1.7)*.38;
-    const shade=(wave-.5)*1.45+light+.18*noise(x*3,y*6);
-    const gleam=Math.pow(Math.max(0,wave-.54),3)*3900*(.2+light*3);
-    r=23+shade*73+gleam;g=99+shade*102+gleam;b=126+shade*88+gleam;
-   }else{
-    const ray=x+d*.52+.035*noise(x*5,1);
-    const beam=.52*noise(ray*14,1)+.27*noise(ray*36,5)+.15*noise(ray*77,5)+.06*noise(ray*157,3);
-    const light=Math.exp(-d*4.4)*(.55+.96*beam)*(1.12-.43*x);
-    const shine=Math.exp(-d*23)*(24+55*beam)+Math.exp(-d*80)*surf(x,1-d)*83;
-    r=4+light*15+shine;g=35+light*99+shine;b=55+light*104+shine;
-   }
-   const glow=Math.exp(-Math.abs(d)*350)*(84+rand()*75),grain=(rand()-.5)*6;
-   rgb[k]=r+glow+grain;rgb[k+1]=g+glow+grain;rgb[k+2]=b+glow+grain;rgb[k+3]=255;
-  }
- }
- ctx.putImageData(frame,0,0);
- for(let i=0;i<550;i++){
-  const x=rand()*w,y=(.55+.45*rand())*h;
-  ctx.fillStyle='rgba(219,252,255,'+(.07+rand()*.37)+')';
-  ctx.beginPath();ctx.arc(x,y,rand()*1.7,0,Math.PI*2);ctx.fill();
- }
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  for(let i=0;i<14;i++){
-   const bubble=document.createElement('i');
-   bubble.className='bubble';
-   bubble.style.cssText='left:'+(10+rand()*82)+'%;width:'+(2+rand()*5)+'px;animation-delay:-'+rand()*10+'s;animation-duration:'+(6+rand()*7)+'s';
-   $('.board').append(bubble);
-  }
- }
+// The pre-rendered water texture stays still. Animate only small foreground elements.
+for(let i=0;i<14;i++){
+ const bubble=document.createElement('i');
+ bubble.className='bubble';
+ bubble.style.cssText='left:'+(10+Math.random()*82)+'%;width:'+(2+Math.random()*5)+'px;animation-delay:-'+Math.random()*10+'s;animation-duration:'+(6+Math.random()*7)+'s';
+ $('.board').append(bubble);
 }
-ocean();
