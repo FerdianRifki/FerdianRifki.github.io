@@ -68,14 +68,30 @@ const notes=[
  ['Mekanisme roda gigi dan rumah cetak 3D','Gear mechanism and 3D-printed housing']
 ];
 let current=0;
+const categories=[
+ ['Penyelamatan di air','Water rescue'],
+ ['Inspeksi bawah air','Underwater inspection'],
+ ['Robot otonom','Autonomous robotics'],
+ ['Pemantauan lingkungan','Environmental monitoring'],
+ ['Otomasi industri','Industrial automation'],
+ ['Desain mekanik','Mechanical design']
+];
 function gallery(en){
- $('#grid').replaceChildren();
+ const grid=$('#grid');
+ grid.replaceChildren();
  projects.forEach(([id,title],i)=>{
   const button=document.createElement('button');
   button.setAttribute('aria-haspopup','dialog');
-  button.innerHTML='<img loading="lazy" alt="" src="'+id+'.webp"><span aria-hidden="true"></span>'+(en?english[i][0]:title)+'<small>'+notes[i][+en]+'</small>';
+  button.innerHTML=`
+    <span class="render"><img loading="lazy" alt="" src="${id}.webp"></span>
+    <span class="description">
+      <small>${categories[i][+en]}</small>
+      <strong>${en?english[i][0]:title}</strong>
+      <span>${notes[i][+en]}</span>
+      <span class="read">${en?'View project':'Lihat detail'}</span>
+    </span>`;
   button.onclick=()=>openProject(i);
-  $('#grid').append(button);
+  grid.append(button);
  });
 }
 function display(i){
@@ -129,32 +145,29 @@ modal.onclick=e=>{
  const r=modal.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeProject();
 };
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let paused=reduced.matches;
-function motion(){
- $('.board').classList.toggle('paused',paused);
- const en=document.documentElement.lang==='en';
- const label=paused?(en?'Play animation':'Putar animasi'):(en?'Pause animation':'Jeda animasi');
- $('#motion').setAttribute('aria-label',label);
- $('#motion').title=label;
-}
-$('#motion').onclick=()=>{paused=!paused;motion()};
-reduced.onchange=()=>{paused=reduced.matches;motion()};
 const strings=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent,el.dataset.en]);
 function language(lang){
  const en=lang==='en';
  document.documentElement.lang=lang;
  document.title='Ahmad Rifki Ferdian — '+(en?'Mechatronics & Marine Robotics':'Mekatronika & Robotika Maritim');
  strings.forEach(([el,id,eng])=>el.textContent=en?eng:id);
- document.querySelectorAll('.langs button').forEach(btn=>btn.setAttribute('aria-pressed',btn.lang===lang));
+ $('#language').textContent=en?'ID':'EN';
+ $('#language').lang=en?'id':'en';
+ $('#language').title=en?'Bahasa Indonesia':'English';
+ $('#language').setAttribute('aria-label',$('#language').title);
  $('#cv').href=en?'CV-Ferdian-EN.pdf':'CV-Ferdian.pdf';
  $('#theme').setAttribute('aria-label',en?'Toggle theme':'Ganti tema');
  $('dialog button').setAttribute('aria-label',en?'Close':'Tutup');
- for(const el of document.querySelectorAll('.craft'))el.setAttribute('aria-label',el.querySelector('img').alt+(en?', tap for details or move with arrow keys':', ketuk untuk detail atau geser dengan tombol panah'));
- gallery(en);motion();
+ for(const el of document.querySelectorAll('.craft')){
+  const name=el.id==='usv'?'Navikara USV':'Mini eROV V1';
+  el.setAttribute('aria-label',name+(en?', move with arrow keys':', gerakkan dengan tombol panah'));
+  el.title=name;
+ }
+ gallery(en);
+ document.dispatchEvent(new Event('languagechange'));
  try{localStorage.bahasa=lang}catch{}
 }
-document.querySelectorAll('.langs button').forEach(btn=>btn.onclick=()=>language(btn.lang));
+$('#language').onclick=()=>language(document.documentElement.lang==='en'?'id':'en');
 let lang='id';
 try{if(localStorage.bahasa==='en')lang='en'}catch{}
 language(lang);followRoute();
@@ -177,47 +190,19 @@ $('header').addEventListener('focusout',e=>{
  if(e.relatedTarget&&!$('header').contains(e.relatedTarget))menu(false);
 });
 $('.feature').onclick=()=>openProject(0);
-// Use the original CAD colors and let water show through the white backdrop.
-function draw(el){
- const img=el.querySelector('img'),canvas=el.querySelector('canvas');
- const w=canvas.width=img.naturalWidth,h=canvas.height=img.naturalHeight;
- const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
- const pixels=ctx.getImageData(0,0,w,h),d=pixels.data;
- for(let i=0;i<d.length;i+=4){
-  const v=Math.min(d[i],d[i+1],d[i+2]);
-  if(v>226)d[i+3]=Math.max(0,(249-v)*11);
+// Keep the underline in sync with the visible section and direct links.
+const navigation=[...document.querySelectorAll('nav a')];
+function activeSection(){
+ const end=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3;
+ const currentLink=end?navigation.at(-1):navigation.filter(a=>$(a.hash).getBoundingClientRect().top<=135).at(-1);
+ for(const link of navigation){
+  if(link===currentLink)link.setAttribute('aria-current','location');
+  else link.removeAttribute('aria-current');
  }
- ctx.putImageData(pixels,0,0);el.classList.add('ready');
 }
-const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-for(const el of document.querySelectorAll('.craft')){
- const img=el.querySelector('img'),tag=el.querySelector('.tag'),board=el.parentNode;
- img.decode().then(()=>draw(el)).catch(()=>{});
- let start,moved=false;
- function move(x,y){
-  const top=el.id==='usv',mid=board.clientHeight/2;
-  const left=Math.min(0,tag.offsetLeft),right=Math.max(el.offsetWidth,tag.offsetLeft+tag.offsetWidth);
-  el.style.left=clamp(x,16-left,board.clientWidth-right-16)+'px';
-  if(!top)el.style.top=clamp(y,mid+10,mid*2-el.offsetHeight-8)+'px';
- }
- el.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  moved=false;el.setPointerCapture(e.pointerId);start=[e.clientX-el.offsetLeft,e.clientY-el.offsetTop,e.clientX,e.clientY];
- };
- el.onpointermove=e=>{
-  if(!start||!el.hasPointerCapture(e.pointerId))return;
-  if(Math.hypot(e.clientX-start[2],e.clientY-start[3])>5)moved=true;
-  if(moved)move(e.clientX-start[0],e.clientY-start[1]);
- };
- el.onclick=e=>{if(!moved||!e.detail)openProject(el.id==='usv'?0:1)};
- el.onlostpointercapture=()=>start=null;
- el.onkeydown=e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();return}
-  const delta={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
-  if(delta){e.preventDefault();move(el.offsetLeft+delta[0],el.offsetTop+delta[1])}
- };
- new ResizeObserver(()=>{el.style.left='';el.style.top=''}).observe(board);
-}
+window.addEventListener('scroll',activeSection,{passive:true});
+window.addEventListener('resize',activeSection);
+activeSection();
 
 // Attach approved media formats only. File names are plain text, never HTML.
 var mediaList;
@@ -245,6 +230,7 @@ window.portfolioFiles.then(files=>{
  if(portrait){
   const img=$('#portrait');
   img.onload=()=>img.hidden=false;
+  img.classList.toggle('original',portrait.file==='0000-cv.webp');
   img.src=portrait.url;
  }
  renderFiles('dokumen',$('#resources .files'));

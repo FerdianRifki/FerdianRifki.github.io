@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" fill="none" stroke="#fff" stroke-width=".95" opacity=".65">
+  <defs>
+    <path id="a" d="M-10 144Q73 143 78 106C85 55 151 89 149 24Q149 0 175-12"/>
+    <path id="b" d="M218 176c2-34 27-47 60-46 67 3 30-63 88-73q19-3 48-39"/>
+  </defs>
+  <use href="#a"/><use href="#a" x="-10" y="-8"/><use href="#a" x="-22" y="-14"/><use href="#a" x="-36" y="-21"/><use href="#a" x="-49" y="-32"/><use href="#a" x="-66" y="-45"/>
+  <use href="#b"/><use href="#b" x="12" y="7"/><use href="#b" x="22" y="16"/><use href="#b" x="35" y="24"/><use href="#b" x="47" y="32"/><use href="#b" x="66" y="44"/>
+</svg>
