@@ -97,14 +97,15 @@ html[lang=id] #language [lang=id],html[lang=en] #language [lang=en]{color:var(--
  --sky:#e9f6ff;--far:#d9ebfa;--near:#c3def6;--shore:#a6caed;--beacon:#6498cd;--land:#8ab5e0;
  --tower:#f7fcff;--lamp:#c6e8ff;--surface:#c9eaff;--light:#fff;--ocean:#aed8fc;--deep:#98c8f7;
  --dune:#90c1f0;--reef:#82b4e7;--plants:#659cd5;--hull:#f9fcff;--fish:#5996d0;
- --horizon:40%;color:var(--marine);position:relative;margin-top:2px
+ --horizon:40%;color:var(--marine);position:relative;margin-top:2px;overflow-x:clip
 }
 .dark .sea{
  --sky:#132e51;--far:#1a385a;--near:#214970;--shore:#285479;--beacon:#528bc1;--land:#31618c;
  --tower:#b4d6fd;--lamp:#e4faff;--surface:#154575;--light:#498cc8;--ocean:#0e325c;--deep:#071e3a;
  --dune:#081c35;--reef:#06172b;--plants:#030f21;--hull:#0d2644;--fish:#32689f
 }
-.board{position:relative;isolation:isolate;width:100%;height:clamp(322px,40svh,450px);background:linear-gradient(var(--sky) var(--horizon),var(--ocean) var(--horizon));overflow:hidden;user-select:none}
+/* Keep the shoal and wake inside the coast, with room to lift a craft over the intro. */
+.board{position:relative;isolation:isolate;width:100%;height:clamp(322px,40svh,450px);background:linear-gradient(var(--sky) var(--horizon),var(--ocean) var(--horizon));clip-path:inset(-100vh 0 0);user-select:none}
 .board svg:not(.craft svg){pointer-events:none}
 .sky{position:absolute;inset:0 0 auto;height:var(--horizon);background:linear-gradient(to bottom,var(--bg),var(--sky))}
 .sky svg,.waterline,.bed,.plants,.shoal{position:absolute;stroke:none}
@@ -127,14 +128,25 @@ html[lang=id] #language [lang=id],html[lang=en] #language [lang=en]{color:var(--
 .west{left:0}
 .east{right:0;transform:scaleX(-1)}
 .shoal{width:clamp(76px,8.7vw,126px);left:32%;bottom:16%;fill:var(--fish);opacity:.64;animation:cruise 35s linear infinite}
-.craft{position:absolute;top:0;left:0;touch-action:none;cursor:grab;will-change:transform;border-radius:10px}
+.craft{position:absolute;top:0;left:0;touch-action:none;cursor:grab;will-change:transform;border-radius:10px;-webkit-touch-callout:none}
 .craft:active{cursor:grabbing}
+.craft.free{z-index:1}
+.craft.held{z-index:2}
 .craft svg{width:100%;height:auto;overflow:visible;pointer-events:none;stroke-width:1.6}
 .craft .hull,.craft .bow{transform-origin:50% 50%}
 
-#usv{width:clamp(175px,16.25vw,255px);transform-origin:50% 86%}
+/* The extra 20 SVG units below the hull are for the exposed thrusters. */
+#usv{width:clamp(175px,16.25vw,255px);aspect-ratio:200/90;transform-origin:50% 86%}
+#usv svg{position:absolute;inset:0 0 auto}
 #rov{width:clamp(140px,12.75vw,207px)}
-.craft .wake{stroke-width:1.2;opacity:.66}
+.craft .wake{stroke-width:1.2;opacity:calc(.66 * var(--trail,1))}
+.craft .foam-trail,.craft .reflection,#rov .sonar,#rov .bubbles{opacity:var(--trail,1)}
+.craft .motors{opacity:var(--motors,0)}
+.splash{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.splash .crest{stroke:var(--wave);stroke-width:2;opacity:.85}
+.splash .spray{stroke:var(--wave);stroke-width:2.6}
+.splash .foam{stroke:var(--hull);stroke-width:2}
+.dark .splash .foam{stroke:#abdfff}
 .craft:hover .hull,.craft:focus-visible .hull{color:var(--accent)}
 .craft .foam-trail{stroke:var(--light);stroke-width:1.95;stroke-dasharray:47 6 30 11;animation:wake 2s linear infinite}
 .sonar{stroke-width:1.55;stroke:var(--wave)}
@@ -146,7 +158,8 @@ html[lang=id] #language [lang=id],html[lang=en] #language [lang=en]{color:var(--
 .bubbles circle{animation:drift 3.8s ease-out infinite;opacity:0}
 .bubbles circle:nth-child(2){animation-delay:-1.3s}
 .bubbles circle:last-child{animation-delay:-2.6s}
-.legend{display:flex;flex-direction:column;position:absolute;top:0;left:0;gap:3px;pointer-events:none;white-space:nowrap;font-size:17px;color:var(--ink);line-height:1.18;font-weight:660;letter-spacing:-.03em;text-shadow:0 0 14px var(--sky);will-change:transform}
+.legend{display:flex;flex-direction:column;position:absolute;top:0;left:0;gap:3px;pointer-events:none;white-space:nowrap;font-size:17px;color:var(--ink);line-height:1.18;font-weight:660;letter-spacing:-.03em;text-shadow:0 0 14px var(--sky);will-change:transform;transition:opacity .18s}
+.legend.hidden{opacity:0}
 .legend small{font:600 11px ui-monospace,monospace;letter-spacing:.13em;color:var(--marine)}
 .legend:before,.legend:after{content:"";position:absolute;background:currentColor;opacity:.59}
 .legend:before{width:34px;height:1px;right:calc(100% + 10px);top:67%}
@@ -157,7 +170,8 @@ html[lang=id] #language [lang=id],html[lang=en] #language [lang=en]{color:var(--
 
 .controls{justify-content:space-between;min-height:62px;color:var(--dim);font-size:13px}
 .controls div,.tips{display:flex;align-items:center;gap:6px}
-.tips{gap:9px}
+.controls div,.tips svg{flex-shrink:0}
+.tips{gap:9px;text-wrap:balance}
 .tips svg{width:18px}
 .controls button{color:var(--accent)}
 .controls button svg{width:18px;stroke-width:2}
@@ -320,7 +334,6 @@ dialog::backdrop{background:#041934a8}
  .board .legend small{font-size:10px;letter-spacing:.04em}
  .board .legend:before,.board .legend:after{display:none}
  .sea{margin-top:12px}
- .controls{font-size:11px}
  .tips{gap:6px}
  .tips svg{width:15px}
 }
@@ -331,7 +344,6 @@ dialog::backdrop{background:#041934a8}
  .photo{width:65px}
  .intro p{font-size:14px}
  #usv{width:116px}#rov{width:97px}
- .controls{font-size:10.5px}
  .tips svg{display:none}
  .bottom-line{font-size:11px}
 }

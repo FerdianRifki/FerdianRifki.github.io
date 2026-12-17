@@ -13,7 +13,7 @@
 <link rel="icon" href="fr.svg" type="image/svg+xml">
 
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=controls1">
+<link rel="stylesheet" href="style.css?v=dive1">
 <script>try{document.documentElement.classList.toggle('dark',(localStorage.tema|| (matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang'))==='gelap')}catch{}</script>
 </head>
 <body id="home">
@@ -148,7 +148,7 @@
       <div class="legend top" aria-hidden="true"><small>USV</small>Navikara</div>
       <div class="legend bottom" aria-hidden="true"><small>ROV</small>Mini eROV V1</div>
       <button class="craft" id="usv" aria-haspopup="dialog" aria-label="Navikara USV" aria-describedby="guide">
-        <svg viewBox="0 0 200 90" aria-hidden="true">
+        <svg viewBox="0 0 200 110" aria-hidden="true">
           <defs>
             <linearGradient id="fade" x2="0" y2="1">
               <stop offset="0" stop-color="white" stop-opacity=".23"/>
@@ -157,6 +157,12 @@
             <mask id="reflection" maskUnits="userSpaceOnUse" x="-10" y="88" width="220" height="42">
               <rect x="-10" y="88" width="220" height="42" fill="url(#fade)" stroke="none"/>
             </mask>
+            <g id="thruster" fill="var(--hull)" stroke-width="1.5">
+              <path d="M-3-13h6v8h-6Z"/>
+              <path fill="var(--shade)" d="M0-8h6a8 8 0 0 1 0 16H0Z"/>
+              <ellipse rx="7" ry="8"/><ellipse rx="5" ry="6" fill="var(--foam)"/>
+              <path d="m-2-4 4 8m-6-2 8-4"/><circle r="1.5" fill="currentColor"/>
+            </g>
             <!-- The two arms of the U, stern handles, instrumentation hatch and GPS mast. -->
             <g id="navikara" fill="var(--hull)">
               <path fill="var(--shade)" d="M41 40v13q0 4 5 5l52 7 16-12-14-8Z"/>
@@ -178,12 +184,19 @@
           </defs>
           <g class="hull">
             <path class="foam-trail" d="M-112 84q19-1 40 0t31-1 30-1 41-2M-65 91q17 1 32-1t60-1"/>
-            <g mask="url(#reflection)"><use href="#navikara" transform="translate(0 141) scale(1 -.57)"/></g>
+            <g class="reflection" mask="url(#reflection)"><use href="#navikara" transform="translate(0 141) scale(1 -.57)"/></g>
             <path class="wake" d="M-41 81h43m-23 4h81m-64 5H9m6 0h112m36-2h32"/>
+            <g class="motors">
+              <use href="#thruster" x="29" y="91"/><use href="#thruster" x="118" y="97"/>
+              <use href="#thruster" transform="translate(154 91) scale(-.89 .89)"/>
+            </g>
             <use href="#navikara"/>
           </g>
           <g class="bow" fill="var(--hull)" opacity="0">
             <path class="wake" d="M7 84h36m-20 6h68m-28 4h58m-11-5h64m-10-6h32"/>
+            <g class="motors">
+              <use href="#thruster" x="37" y="97"/><use href="#thruster" transform="translate(163 97) scale(-1 1)"/>
+            </g>
             <path d="M18 66 38 29q3-6 10-6h19l-8 38m123 5-20-37q-3-6-10-6h-19l8 38"/>
             <path fill="var(--foam)" d="m30 43 9-16q2-5 8-5h20l-5 22Zm140 0-9-16q-2-5-8-5h-20l5 22Z"/>
             <path fill="var(--shade)" d="M17 68v8q0 12 17 12h132q17 0 17-12v-8Z"/>
@@ -247,9 +260,12 @@
           </g>
         </svg>
       </button>
+      <svg class="splash" aria-hidden="true">
+        <path class="crest"/><path class="spray"/><path class="foam"/>
+      </svg>
     </div>
     <div class="controls wrap">
-      <span class="tips"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span id="guide" data-en="Drag either vehicle or tap for details">Geser wahana atau ketuk untuk detail</span></span>
+      <span class="tips"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4M2 12h20m-4-4 4 4-4 4M6 8l-4 4 4 4"/></svg><span id="guide" data-en="Drag up and release. Tap for details.">Tarik ke atas lalu lepas. Ketuk untuk detail.</span></span>
       <div>
         <button id="replay" class="round" aria-label="Ulangi intro" title="Ulangi intro"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.2 6M4 4v7h7"/></svg></button>
         <button id="motion" class="round" aria-label="Jeda animasi"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></button>
@@ -334,4 +350,4 @@
 <div class="story"><img alt=""><h3 id="detail" aria-live="polite"></h3><p></p><dl class="facts"></dl><div class="files"></div></div>
 <div class="pager"><button id="prev" data-en="← Previous">← Sebelumnya</button><button id="next" data-en="Next →">Berikutnya →</button></div>
 </dialog>
-<script src="files.js?v=studio2"></script><script src="main.js?v=cv20261217"></script><script src="sea.js?v=coast1"></script></body></html>
+<script src="files.js?v=studio2"></script><script src="main.js?v=cv20261217"></script><script src="sea.js?v=dive1"></script></body></html>
