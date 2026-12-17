@@ -188,7 +188,7 @@ function language(lang){
  $('#language').title=en?'Bahasa Indonesia':'English';
  $('#language').setAttribute('aria-label',$('#language').title);
  $('#cv').download=en?'CV-Ferdian-EN.pdf':'CV-Ferdian.pdf';
- $('#cv').href=$('#cv').download+'?v=controls1';
+ $('#cv').href=$('#cv').download+'?v=cv20261217';
  $('#theme').setAttribute('aria-label',en?'Toggle theme':'Ganti tema');
  $('#replay').title=en?'Replay intro':'Ulangi intro';
  $('#replay').setAttribute('aria-label',$('#replay').title);
