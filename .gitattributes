@@ -1,0 +1,5 @@
+# Keep the bytes used by browser integrity checks identical across platforms.
+*.js text eol=lf
+*.mjs text eol=lf
+*.css text eol=lf
+*.html text eol=lf

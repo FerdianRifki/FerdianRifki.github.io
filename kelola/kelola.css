@@ -1,0 +1,14 @@
+body{max-width:760px;padding:32px 0 60px}h1{font-size:clamp(32px,6vw,48px);margin:24px 0 14px}
+.top{display:flex;justify-content:space-between;color:var(--accent);align-items:center}
+.top button{padding:10px}
+section{border-top:1px solid var(--line);padding-top:24px;margin-top:28px}
+label,h2{font-size:19px;font-weight:600}select{width:100%;padding:14px;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--leader);border-radius:10px;margin:15px 0}
+p,li{font-size:16px;line-height:1.55;color:var(--dim)}
+ol{padding-left:22px}li{margin:8px 0}
+#tip{margin-top:0}#preview{width:170px;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:12px;margin:16px 0}
+#preview:not([hidden]){display:block}
+.actions{flex-wrap:wrap;margin-top:22px}.actions a{padding:0 13px}
+input{display:block;font-size:15px;margin-top:14px;width:100%}
+input::file-selector-button{font-size:14px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+details{margin:18px 0}summary{cursor:pointer;color:var(--accent)}
+#items{padding-left:0;list-style:none;overflow-wrap:anywhere}#items a{text-decoration:underline}

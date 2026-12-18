@@ -1,28 +1,19 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src 'sha384-TmFrYIjhj1+Ky8bluKhZhohLuZ8LGRwXgrgVPrjVRtF6CnWN9CWTqQoz/9IyNvwc' 'sha384-5x6L/uhC/tqEjHloBaplSrsgIzLLgf4d1s6gI9FvbDZ0SbiSvMWlEiXx8+x8a6Ab' 'sha384-8WxFum0OzjI8CQKOu2YTsV8ASW46TEJKJPLX5DJ4X452hAH9Gq1ZjD+5ZTiyIYbi'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Kelola portofolio · Ahmad Rifki Ferdian</title>
-<link rel="icon" href="../fr.svg"><link rel="stylesheet" href="../style.css?v=coast1">
-<script>try{document.documentElement.classList.toggle('dark',(localStorage.tema|| (matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang'))==='gelap')}catch{}</script>
-<style>
-body{max-width:760px;padding:32px 0 60px}h1{font-size:clamp(32px,6vw,48px);margin:24px 0 14px}
-.top{display:flex;justify-content:space-between;color:var(--accent);align-items:center}
-.top button{padding:10px}
-section{border-top:1px solid var(--line);padding-top:24px;margin-top:28px}
-label,h2{font-size:19px;font-weight:600}select{width:100%;padding:14px;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--leader);border-radius:10px;margin:15px 0}
-p,li{font-size:16px;line-height:1.55;color:var(--dim)}
-ol{padding-left:22px}li{margin:8px 0}
-#tip{margin-top:0}#preview{width:170px;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:12px;margin:16px 0}
-#preview:not([hidden]){display:block}
-.actions{flex-wrap:wrap;margin-top:22px}.actions a{padding:0 13px}
-input{display:block;font-size:15px;margin-top:14px;width:100%}
-input::file-selector-button{font-size:14px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-details{margin:18px 0}summary{cursor:pointer;color:var(--accent)}
-#items{padding-left:0;list-style:none;overflow-wrap:anywhere}#items a{text-decoration:underline}
-</style></head>
+<link rel="icon" href="../fr.svg"><link rel="stylesheet" href="../style.css?v=53e05364c577" integrity="sha384-U+BTZMV3PR3gpaUEJl4eYoJx6Z8GZIOpZnrrQ2Ct12PjVNfRS0s3j9awqMrWdAr8">
+<link rel="stylesheet" href="kelola.css?v=24d2f78315d3" integrity="sha384-JNL3gxXT2nUO0HEwOy+KFJszIHcY0mmjCxKG5yA6bJCQo1JAUz+bedq6tLNezzv6">
+</head>
 <body>
+<script src="../boot.js?v=4e616b6088e1" integrity="sha384-TmFrYIjhj1+Ky8bluKhZhohLuZ8LGRwXgrgVPrjVRtF6CnWN9CWTqQoz/9IyNvwc"></script>
+<p id="standalone"><a href="https://ferdianrifki.github.io/kelola/" target="_blank" rel="noopener noreferrer">Buka halaman Kelola di tab tersendiri dengan JavaScript aktif.</a></p>
+<main id="manager" hidden>
 <div class="top"><a href="/" data-en="← Portfolio">← Portofolio</a><button id="lang">English</button></div>
 <h1 data-en="Manage portfolio">Kelola portofolio</h1>
 <p data-en="Choose where to display your files. GitHub handles uploads and checks write access. Every file committed here is public. Remove private information and photo location data before uploading.">Pilih lokasi penayangan berkas. GitHub menangani unggahan dan memeriksa izin tulis. Semua berkas yang disimpan di repositori ini bersifat publik. Hapus data pribadi dan informasi lokasi foto sebelum mengunggah.</p>
@@ -50,46 +41,10 @@ details{margin:18px 0}summary{cursor:pointer;color:var(--accent)}
 <li data-en="Select your files, check the folder and choose Commit changes on the main branch.">Pilih berkas, periksa folder tujuan, lalu pilih Commit changes pada cabang main.</li>
 <li data-en="Once GitHub Pages finishes publishing, reload this page to check the list below. To replace or delete a file, open its folder in GitHub.">Setelah GitHub Pages selesai menerbitkan situs, muat ulang halaman ini untuk memeriksa daftar di bawah. Untuk mengganti atau menghapus berkas, buka folder di GitHub.</li>
 </ol>
-<div class="actions"><a id="upload" target="_blank" rel="noopener" data-en="Upload on GitHub">Unggah di GitHub</a><a id="manage" target="_blank" rel="noopener" data-en="Open folder">Buka folder</a></div>
+<div class="actions"><a id="upload" target="_blank" rel="noopener noreferrer" data-en="Upload on GitHub">Unggah di GitHub</a><a id="manage" target="_blank" rel="noopener noreferrer" data-en="Open folder">Buka folder</a></div>
 </section>
 <section><h2 data-en="Published files">Berkas yang sudah tayang</h2><ul id="items" aria-live="polite"></ul></section>
-<script src="../files.js?v=studio2"></script>
-<script>
-const find=s=>document.getElementById(s),folder=find('folder'),root='https://github.com/FerdianRifki/FerdianRifki.github.io/';
-const translations=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent,el.dataset.en]);
-let en=false,previewURL;
-try{en=localStorage.bahasa==='en'}catch{}
-function render(){
- document.documentElement.lang=en?'en':'id';
- find('lang').textContent=en?'Indonesia':'English';
- translations.forEach(([el,id,eng])=>el.textContent=en?eng:id);
- const target=folder.value,portrait=target==='profil';
- find('check').hidden=!portrait;
- find('tip').textContent=portrait?
- (en?'Use a 4:5 JPG, PNG or WebP portrait. Name it 2026-12-15.jpg using the upload date. If there are several photos, the highest filename in natural order is shown.':'Gunakan foto JPG, PNG atau WebP berasio 4:5. Beri nama sesuai tanggal unggah, misalnya 2026-12-15.jpg. Jika ada beberapa foto, situs menampilkan nama berkas terakhir dalam urutan abjad dan angka.'):
- (en?'Choose a PDF, JPG, PNG or WebP. The filename becomes the title. Use a descriptive name such as Prototype-testing.pdf.':'Gunakan PDF, JPG, PNG atau WebP. Nama berkas menjadi judul. Gunakan nama yang jelas, misalnya Pengujian-prototipe.pdf.');
- find('upload').href=root+'upload/main/media/'+target;
- find('manage').href=root+'tree/main/media/'+target;
- window.portfolioFiles.then(files=>{
-  const items=find('items');items.replaceChildren();
-  for(const f of files.filter(f=>f.folder===target)){
-   const li=document.createElement('li'),a=document.createElement('a');a.href=f.url;a.textContent=f.file;a.target='_blank';a.rel='noopener';li.append(a);
-   if(portrait&&!items.childElementCount)li.append(en?' · Active':' · Aktif');
-   items.append(li);
-  }
-  if(!items.childElementCount)items.textContent=en?'No files in this folder yet.':'Belum ada berkas di folder ini.';
- }).catch(()=>find('items').textContent=en?'Index unavailable. Check the folder on GitHub.':'Daftar belum tersedia. Periksa folder di GitHub.');
-}
-folder.onchange=render;find('lang').onclick=()=>{en=!en;render()};
-find('photo').onchange=()=>{
- const file=find('photo').files[0],img=find('preview');
- if(previewURL)URL.revokeObjectURL(previewURL);
- img.hidden=true;find('error').textContent='';
- if(!file)return;
- img.onerror=()=>find('error').textContent=en?'Choose a JPG, PNG or WebP image.':'Pilih gambar JPG, PNG atau WebP.';
- if(!/^image\/(jpeg|png|webp)$/.test(file.type))return img.onerror();
- img.onload=()=>img.hidden=false;
- previewURL=URL.createObjectURL(file);img.src=previewURL;
-};
-render();
-</script></body></html>
+</main>
+<script src="../files.js?v=e71e8bfee842" integrity="sha384-5x6L/uhC/tqEjHloBaplSrsgIzLLgf4d1s6gI9FvbDZ0SbiSvMWlEiXx8+x8a6Ab"></script>
+<script src="kelola.js?v=f16c45ba6d0e" integrity="sha384-8WxFum0OzjI8CQKOu2YTsV8ASW46TEJKJPLX5DJ4X452hAH9Gq1ZjD+5ZTiyIYbi"></script>
+</body></html>

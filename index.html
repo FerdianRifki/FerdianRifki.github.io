@@ -1,7 +1,10 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src 'sha384-TmFrYIjhj1+Ky8bluKhZhohLuZ8LGRwXgrgVPrjVRtF6CnWN9CWTqQoz/9IyNvwc' 'sha384-5x6L/uhC/tqEjHloBaplSrsgIzLLgf4d1s6gI9FvbDZ0SbiSvMWlEiXx8+x8a6Ab' 'sha384-egSTeF35EmyECB/LIZ28jJRNIKDLgW4lzPGAde9jHYs1AO59TBR7tfT+oZ9ZOguN' 'sha384-NMQs0Ex+mzmvwZGBRQZnL/NE2bIVDEqOh0s16xhCrlmAFYYbrkcks3eFk0z0sho9'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ahmad Rifki Ferdian — Mekatronika &amp; Robotika</title>
 <meta name="description" content="Portofolio Ahmad Rifki Ferdian, Teknisi R&amp;D di Gresik. Kelistrikan dan dukungan sistem kontrol robot pembongkaran Brokk, desain mekanik, serta robotika maritim.">
 <link rel="canonical" href="https://ferdianrifki.github.io/">
@@ -13,11 +16,10 @@
 <link rel="icon" href="fr.svg" type="image/svg+xml">
 
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=dive1">
-<script>try{document.documentElement.classList.toggle('dark',(localStorage.tema|| (matchMedia('(prefers-color-scheme: dark)').matches?'gelap':'terang'))==='gelap')}catch{}</script>
+<link rel="stylesheet" href="style.css?v=53e05364c577" integrity="sha384-U+BTZMV3PR3gpaUEJl4eYoJx6Z8GZIOpZnrrQ2Ct12PjVNfRS0s3j9awqMrWdAr8">
 </head>
 <body id="home">
-<script>if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('entering')</script>
+<script src="boot.js?v=4e616b6088e1" integrity="sha384-TmFrYIjhj1+Ky8bluKhZhohLuZ8LGRwXgrgVPrjVRtF6CnWN9CWTqQoz/9IyNvwc"></script>
 <a class="skip" href="#main" data-en="Skip to content">Langsung ke konten</a>
 <header>
   <div class="wrap">
@@ -283,6 +285,15 @@
     </div>
   </div>
   <div id="grid" aria-live="polite"></div>
+  <template id="project-card">
+    <button type="button" aria-haspopup="dialog">
+      <span class="render"><img loading="lazy" alt=""></span>
+      <span class="description">
+        <strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></strong>
+        <span></span>
+      </span>
+    </button>
+  </template>
 </section>
 <section id="pengalaman" class="block columns">
   <h2 data-en="Work experience">Pengalaman kerja</h2>
@@ -337,7 +348,7 @@
     <p data-en="For job opportunities or collaborations in mechatronics, control systems or robotics, please get in touch by email, LinkedIn or Instagram.">Untuk peluang kerja atau kolaborasi di bidang mekatronika, sistem kontrol, dan robotika, silakan hubungi melalui email, LinkedIn, atau Instagram.</p>
     <div class="contact">
       <a href="mailto:rifkiferdian770@gmail.com">rifkiferdian770@gmail.com</a>
-      <a href="https://www.linkedin.com/in/ahmad-rifki-ferdian-603b32284/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/ahmad-rifki-ferdian-603b32284/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://www.instagram.com/frdnrifki_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @frdnrifki_">Instagram</a>
     </div>
   </div>
@@ -350,4 +361,7 @@
 <div class="story"><img alt=""><h3 id="detail" aria-live="polite"></h3><p></p><dl class="facts"></dl><div class="files"></div></div>
 <div class="pager"><button id="prev" data-en="← Previous">← Sebelumnya</button><button id="next" data-en="Next →">Berikutnya →</button></div>
 </dialog>
-<script src="files.js?v=studio2"></script><script src="main.js?v=cv20261217"></script><script src="sea.js?v=dive1"></script></body></html>
+<script src="files.js?v=e71e8bfee842" integrity="sha384-5x6L/uhC/tqEjHloBaplSrsgIzLLgf4d1s6gI9FvbDZ0SbiSvMWlEiXx8+x8a6Ab"></script>
+<script src="main.js?v=7a0493785df9" integrity="sha384-egSTeF35EmyECB/LIZ28jJRNIKDLgW4lzPGAde9jHYs1AO59TBR7tfT+oZ9ZOguN"></script>
+<script src="sea.js?v=34c42cd04c7e" integrity="sha384-NMQs0Ex+mzmvwZGBRQZnL/NE2bIVDEqOh0s16xhCrlmAFYYbrkcks3eFk0z0sho9"></script>
+</body></html>

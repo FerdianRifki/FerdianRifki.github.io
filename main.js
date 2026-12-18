@@ -93,15 +93,11 @@ function gallery(en){
  grid.replaceChildren();
  projects.forEach((project,i)=>{
   if(group!=='all'&&group!==project.group)return;
-  const button=document.createElement('button');
-  button.setAttribute('aria-haspopup','dialog');
+  const button=$('#project-card').content.firstElementChild.cloneNode(true);
   button.dataset.project=project.route;
-  button.innerHTML=`
-    <span class="render"><img loading="lazy" alt="" src="${project.image}.webp"></span>
-    <span class="description">
-      <strong>${project.title[lang]}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></strong>
-      <span>${project.note[lang]}</span>
-    </span>`;
+  button.querySelector('img').src=project.image+'.webp';
+  button.querySelector('strong').prepend(document.createTextNode(project.title[lang]));
+  button.querySelector('.description > span').textContent=project.note[lang];
   button.onclick=()=>openProject(i,group);
   grid.append(button);
  });
@@ -246,7 +242,7 @@ function renderFiles(folder,container){
  for(const file of mediaList||[]){
   if(file.folder!==folder)continue;
   const a=document.createElement('a');
-  a.href=file.url;a.target='_blank';a.rel='noopener';
+  a.href=file.url;a.target='_blank';a.rel='noopener noreferrer';
   if(file.type!=='pdf'){
    const image=new Image();
    image.loading='lazy';image.alt='';image.src=file.url;
