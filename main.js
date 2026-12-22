@@ -50,8 +50,9 @@ const projects=[
    'Twin hulls provide a stable platform for water quality sensors. Four thrusters in an X configuration allow the vessel to move sideways as it approaches a sampling point. A raised enclosure keeps the navigation and radio equipment above the waterline.'
   ],
   facts:[
-   ['Kontribusi','Contribution','Desain lambung, tata letak pendorong, dan integrasi sensor.','Hull design, thruster placement and sensor integration.'],
-   ['Pendanaan','Funding','Program Kreativitas Mahasiswa bidang Karsa Cipta (PKM-KC), 2024.','PKM-KC student innovation research grant, 2024.']
+   ['Peran','Role','Ketua tim PKM-KC 2024. Saya merancang lambung, mengatur posisi pendorong, dan mengintegrasikan sensor.','I led the 2024 PKM-KC team, designed the hull, laid out the thrusters and integrated the sensors.'],
+   ['Pendanaan','Funding','Program Kreativitas Mahasiswa bidang Karsa Cipta (PKM-KC), 2024.','PKM-KC student innovation research grant, 2024.'],
+   ['Poster','Poster','Saya ikut membuat poster sistem navigasi berbasis ArduPilot untuk pemantauan tumpahan minyak. PENS memegang hak cipta poster tersebut.','I co-created a poster on ArduPilot navigation for oil spill monitoring. PENS holds the copyright to the poster.']
   ]
  },
  {
@@ -82,7 +83,7 @@ const projects=[
  }
 ];
 const $=s=>document.querySelector(s);
-const modal=$('dialog');
+const modal=$('dialog[aria-labelledby="detail"]');
 const routes=projects.map(p=>p.route);
 let current=0;
 let mediaList=[];
@@ -120,10 +121,10 @@ function display(i){
  const order=projectOrder();
  $('#count').textContent=(lang?'Project ':'Proyek ')+(order.indexOf(i)+1)+' / '+order.length;
  $('#detail').textContent=title[lang];
- $('dialog img').src=image+'.webp';
- $('dialog img').alt=title[lang];
- $('dialog p').textContent=description[lang];
- const list=$('dialog .facts');
+ modal.querySelector('img').src=image+'.webp';
+ modal.querySelector('img').alt=title[lang];
+ modal.querySelector('p').textContent=description[lang];
+ const list=modal.querySelector('.facts');
  list.replaceChildren();
  for(const fact of facts){
   const row=document.createElement('div');
@@ -175,12 +176,41 @@ modal.onclick=e=>{
  const r=modal.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeProject();
 };
+// Each link is a static, privacy-reviewed excerpt. Modified clicks keep native behavior.
+const proof=$('#proof-viewer');
+const proofImage=$('#proof-image');
+for(const link of document.querySelectorAll('a[data-proof]')){
+ if(typeof proof.showModal!=='function')break;
+ link.setAttribute('aria-haspopup','dialog');
+ link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();
+  const heading=link.querySelector('strong')?.textContent;
+  const caption=heading||link.closest('dd').previousElementSibling.textContent+
+    (link.parentElement.childElementCount>1?' · '+link.textContent:'');
+  $('#proof-title').textContent=caption;
+  proofImage.alt=caption+' – Ahmad Rifki Ferdian';
+  proofImage.src=link.href;
+  $('#proof-full').href=link.href;
+  proof.showModal();
+ });
+}
+$('#proof-close').onclick=()=>proof.close();
+proof.addEventListener('click',e=>{
+ if(e.target!==proof)return;
+ const box=proof.getBoundingClientRect();
+ if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)proof.close();
+});
+
 const strings=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textContent,el.dataset.en]);
 function language(lang){
  const en=lang==='en';
  document.documentElement.lang=lang;
  document.title='Ahmad Rifki Ferdian — '+(en?'Mechatronics & Robotics':'Mekatronika & Robotika');
  strings.forEach(([el,id,eng])=>el.textContent=en?eng:id);
+ for(const link of document.querySelectorAll('.proof-links a')){
+  link.setAttribute('aria-label',link.textContent+' · '+link.closest('dd').previousElementSibling.textContent);
+ }
  $('#language').title=en?'Bahasa Indonesia':'English';
  $('#language').setAttribute('aria-label',$('#language').title);
  $('#cv').download=en?'CV-Ferdian-EN.pdf':'CV-Ferdian.pdf';
@@ -188,7 +218,7 @@ function language(lang){
  $('#theme').setAttribute('aria-label',en?'Toggle theme':'Ganti tema');
  $('#replay').title=en?'Replay intro':'Ulangi intro';
  $('#replay').setAttribute('aria-label',$('#replay').title);
- $('dialog button').setAttribute('aria-label',en?'Close':'Tutup');
+ modal.querySelector('button').setAttribute('aria-label',en?'Close':'Tutup');
  for(const el of document.querySelectorAll('.craft')){
   const name=el.id==='usv'?'Navikara USV':'Mini eROV V1';
   el.setAttribute('aria-label',name+(en?', move with arrow keys':', gerakkan dengan tombol panah'));
