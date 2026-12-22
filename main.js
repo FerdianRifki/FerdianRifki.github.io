@@ -5,8 +5,8 @@ const projects=[
   title:['Navikara Smart Life Buoy','Navikara Smart Life Buoy'],
   note:['Pelampung penyelamat dengan kendali nirkabel dan navigasi GPS.','A remotely controlled rescue buoy with GPS return-to-launch.'],
   description:[
-   'Navikara dirancang agar tim SAR dapat mengirim pelampung dari tepi perairan dan menarik korban kembali. Lambung berbentuk U menyediakan ruang untuk berpegangan. Empat pendorong T200 memungkinkan pelampung bergerak ke samping tanpa memutar haluan.',
-   'Navikara lets rescue teams steer a buoy from shore and tow a person back. The U-shaped fiberglass hull provides a handhold. Four T200 thrusters let the buoy move sideways without turning, and GPS guides its return to the launch point.'
+   'Penolong yang masuk ke air ikut berisiko tenggelam. Navikara memungkinkan tim SAR mengirim pelampung dari tepi perairan dan menarik korban kembali. Lambung berbentuk U menyediakan ruang untuk berpegangan. Empat pendorong T200 memungkinkan pelampung bergerak ke samping tanpa memutar haluan.',
+   'Rescuers who enter the water put themselves at risk. Navikara lets a SAR team send a buoy from shore and tow the victim back. The U-shaped fiberglass hull provides a handhold. Four T200 thrusters let the buoy move sideways without turning, and GPS guides its return to the launch point.'
   ],
   facts:[
    ['Kontribusi','Contribution','Perancangan lambung, integrasi sistem kendali, dan uji lapangan.','Hull design, control system integration and field testing.'],
@@ -19,8 +19,8 @@ const projects=[
   title:['Mini eROV V1','Mini eROV V1'],
   note:['Robot bawah air untuk inspeksi bagian dalam pipa berdiameter 60 cm.','An underwater inspection robot designed for pipes 60 cm in diameter.'],
   description:[
-   'Diameter pipa membatasi lebar robot dan ruang untuk bermanuver. Desain Mini eROV V1 menempatkan komponen elektronik di dalam satu tabung kedap air. Tujuh pendorong di sekeliling tabung mengatur arah gerak dan menjaga orientasi kamera.',
-   'The pipe diameter limits both the width of the vehicle and the space available to steer. Mini eROV V1 houses its electronics in a single watertight cylinder. Seven thrusters around the cylinder control movement and keep the camera aligned with the pipe.'
+   'Robot ini dirancang untuk inspeksi pipa berdiameter 60 cm, sehingga lebar robot dan ruang manuvernya sangat terbatas. Desain Mini eROV V1 menempatkan komponen elektronik di dalam satu tabung kedap air. Tujuh pendorong di sekeliling tabung mengatur arah gerak dan menjaga orientasi kamera.',
+   'Built to inspect pipes 60 cm in diameter, the vehicle has tight limits on its width and room to steer. Mini eROV V1 houses its electronics in a single watertight cylinder. Seven thrusters around the cylinder control movement and keep the camera aligned with the pipe.'
   ],
   facts:[
    ['Kontribusi','Contribution','Desain mekanik 3D, tata letak pendorong, dan rancangan penutup tabung.','3D mechanical design, thruster layout and cylinder end caps.'],
