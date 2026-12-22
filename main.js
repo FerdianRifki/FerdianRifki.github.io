@@ -187,8 +187,6 @@ function language(lang){
  $('#cv').download=en?'CV-Ferdian-EN.pdf':'CV-Ferdian.pdf';
  $('#cv').href=$('#cv').download+'?v=cv20261217';
  $('#theme').setAttribute('aria-label',en?'Toggle theme':'Ganti tema');
- $('#replay').title=en?'Replay intro':'Ulangi intro';
- $('#replay').setAttribute('aria-label',$('#replay').title);
  $('dialog button').setAttribute('aria-label',en?'Close':'Tutup');
  for(const el of document.querySelectorAll('.craft')){
   const name=el.id==='usv'?'Navikara USV':'Mini eROV V1';
@@ -196,7 +194,6 @@ function language(lang){
   el.title=name;
  }
  gallery(en);
- document.dispatchEvent(new Event('languagechange'));
  try{localStorage.bahasa=lang}catch{}
 }
 $('#language').onclick=()=>language(document.documentElement.lang==='en'?'id':'en');
