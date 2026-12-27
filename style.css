@@ -149,8 +149,8 @@ html[lang=id] #language [lang=id],html[lang=en] #language [lang=en]{color:var(--
 .render{display:grid;place-items:center;aspect-ratio:1.55;overflow:hidden;border-radius:13px;background:#f1f6fb;isolation:isolate;position:relative}
 .render img{width:100%;height:100%;object-fit:contain;position:absolute;padding:8%;mix-blend-mode:multiply;transition:transform .4s}
 .dark .render{background:#dfeaf7}
-[data-project=micromill] img{padding:0;background:#b2b2b2;mix-blend-mode:normal}
-[data-project=lever] img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.render img{padding:10% 12%}
+.photo-count{position:absolute;bottom:10px;left:12px;font-size:12px;font-weight:620;color:#243a5a;background:#ffffffef;border:1px solid #dde5ef;border-radius:6px;padding:3px 8px}
 .description{display:block;margin-top:18px;font-size:15px;color:var(--dim);line-height:1.55}
 .description strong{display:flex;justify-content:space-between;gap:8px;font-size:clamp(19px,1.55vw,22px);line-height:1.25;letter-spacing:-.035em;margin-bottom:7px;color:var(--ink)}
 .description svg{width:19px;height:19px;flex:none;color:var(--accent);margin-top:3px;transition:transform .25s}
@@ -185,7 +185,14 @@ dialog{width:min(94%,660px);max-height:90dvh;border:none;border-radius:18px;back
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#041934a8}
 .story{min-height:0;overflow:auto;padding:4px 26px 20px;overscroll-behavior:contain}
-.story>img{width:100%;object-fit:contain;height:clamp(145px,28vh,290px);border-radius:12px;background:white}
+#enlarge{display:block;cursor:zoom-in}
+#enlarge img{width:100%;object-fit:contain;height:clamp(145px,31vh,330px);border-radius:12px;background:#f1f6fb}
+#enlarge img:is([src$="housing.webp"],[src$="lever.webp"]){padding:16px}
+.views:not([hidden]){display:flex;gap:8px;justify-content:center;margin-top:12px}
+.views button{width:min(21%,78px);padding:2px;border:2px solid transparent;border-radius:8px}
+.views button[aria-pressed=true],.views button:hover{border-color:var(--accent)}
+.views img{width:100%;height:44px;border-radius:4px;object-fit:cover}
+#caption{margin-top:8px;color:var(--dim);text-align:center;font-size:14px}
 .story h3{margin:22px 0 11px;font-size:26px}
 .story p{font-size:16px}
 .facts{margin-top:20px;font-size:15px}
@@ -249,7 +256,7 @@ dialog::backdrop{background:#041934a8}
  .skills>div,.facts>div{display:block}
  dd{margin-top:6px}
  .story{padding:0 16px 20px}.bar,.pager{padding:4px 8px}
- .story h3{font-size:22px}.story>img{height:clamp(155px,23vh,235px)}
+ .story h3{font-size:22px}#enlarge img{height:clamp(155px,23vh,235px)}
  .story p{font-size:15px}
  .bottom-line{font-size:13px;padding:16px 0 24px}
 }
@@ -272,7 +279,7 @@ dialog::backdrop{background:#041934a8}
  #usv{width:116px}#rov{width:97px}
  .bottom-line{font-size:11px}
 }
-@media(max-height:485px){header{position:relative}html{scroll-padding-top:0}.story>img{height:140px}}
+@media(max-height:485px){header{position:relative}html{scroll-padding-top:0}#enlarge img{height:140px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 /* Engineering profile */
@@ -325,7 +332,9 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
 }
 @media(max-width:960px){
  .reach{display:none}.mobile-contact{display:block}
- .areas{grid-template-columns:repeat(3,1fr)}
+ .areas{grid-template-columns:repeat(6,1fr)}
+ .areas a{grid-column:span 2}
+ .areas a:nth-last-child(-n+2){grid-column:span 3}
  .hero h1{font-size:6.7vw}
  .eyebrow{font-size:12px}
  .identity{flex-wrap:wrap}
@@ -345,6 +354,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
  .intro p{font-size:15px;margin:14px auto 0;text-wrap:pretty}
  .actions{margin-top:22px}.actions a{height:45px}
  #keahlian{padding:36px 0}.areas{grid-template-columns:repeat(2,1fr);margin-top:20px}
+ .areas a:nth-child(n){grid-column:auto}
  .areas a:last-child{grid-column:1/-1}
  .areas strong{margin-top:12px}.areas span{font-size:14px}
 }

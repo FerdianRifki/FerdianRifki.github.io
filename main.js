@@ -2,6 +2,11 @@
 const projects=[
  {
   route:'navikara',image:64,group:'marine',
+  photos:[
+   ['navikara','Uji gerak Navikara di kolam','Navikara pool trial'],
+   ['hull','Lambung sebelum pemasangan perangkat elektronik','Hull before electronics installation'],
+   ['wiring','Pengawatan di dalam boks kontrol','Control enclosure wiring']
+  ],
   title:['Navikara Smart Life Buoy','Navikara Smart Life Buoy'],
   note:['Pelampung penyelamat dengan kendali nirkabel dan navigasi GPS.','A remotely controlled rescue buoy with GPS return-to-launch.'],
   description:[
@@ -30,6 +35,7 @@ const projects=[
  },
  {
   route:'eauv',image:40,group:'marine',
+  photos:[['eauv','Robot bawah air tim EMOSVER · dokumentasi tim','Underwater robot · EMOSVER team archive']],
   title:['eAUV 2024 V2.1','eAUV 2024 V2.1'],
   note:['Robot bawah air otonom dengan dua kamera dan mekanisme pelepas muatan.','An autonomous underwater vehicle with two cameras and a payload release mechanism.'],
   description:[
@@ -70,6 +76,10 @@ const projects=[
  },
  {
   route:'lever',image:60,group:'industry',
+  photos:[
+   ['housing','Prototipe dengan rumah tuas terpasang','Assembled control lever prototype'],
+   ['lever','Mekanisme roda gigi sebelum pemasangan penutup','Exposed gear mechanism before fitting the cover']
+  ],
   title:['Tuas Kendali Kereta Cepat','High-Speed Train Control Lever'],
   note:['Prototipe tuas dengan mekanisme roda gigi dan rumah modular hasil cetak 3D.','A geared control lever prototype with a modular 3D-printed housing.'],
   description:[
@@ -85,6 +95,42 @@ const projects=[
 const $=s=>document.querySelector(s);
 const modal=$('dialog');
 const routes=projects.map(p=>p.route);
+function projectViews(project,lang){
+ const views=(project.photos||[]).map(photo=>({
+  src:'evidence/'+photo[0]+'.webp',caption:photo[lang+1]
+ }));
+ if(project.route!=='lever')views.push({
+  src:project.image+'.webp',caption:lang?'3D CAD model':'Model CAD 3D'
+ });
+ return views;
+}
+function showViews(project,lang){
+ const views=projectViews(project,lang);
+ const strip=$('.views');
+ strip.replaceChildren();
+ strip.hidden=views.length===1;
+ const link=$('#enlarge');
+ function select(view){
+  link.href=view.src;
+  link.firstElementChild.src=view.src;
+  link.firstElementChild.alt=project.title[lang]+' · '+view.caption;
+  link.setAttribute('aria-label',(lang?'Open full image: ':'Buka gambar penuh: ')+view.caption);
+  $('#caption').textContent=view.caption;
+  for(const [i,button] of Array.from(strip.children).entries()){
+   button.setAttribute('aria-pressed',views[i]===view);
+  }
+ }
+ if(!strip.hidden)for(const view of views){
+  const button=document.createElement('button');
+  const img=new Image();
+  img.alt=view.caption;
+  img.src=view.src;
+  button.append(img);
+  button.onclick=()=>select(view);
+  strip.append(button);
+ }
+ select(views[0]);
+}
 let current=0;
 let mediaList=[];
 let group='all';
@@ -96,7 +142,14 @@ function gallery(en){
   if(group!=='all'&&group!==project.group)return;
   const button=$('#project-card').content.firstElementChild.cloneNode(true);
   button.dataset.project=project.route;
-  button.querySelector('img').src=project.image+'.webp';
+  const covers={lever:'evidence/housing.webp',micromill:'evidence/panel.webp'};
+  button.querySelector('img').src=covers[project.route]||project.image+'.webp';
+  if(project.photos){
+   const badge=document.createElement('span');
+   badge.className='photo-count';
+   badge.textContent=project.photos.length+(en?(project.photos.length===1?' photo':' photos'):' foto');
+   button.querySelector('.render').append(badge);
+  }
   button.querySelector('strong').prepend(document.createTextNode(project.title[lang]));
   button.querySelector('.description > span').textContent=project.note[lang];
   button.onclick=()=>openProject(i,group);
@@ -116,13 +169,12 @@ function projectOrder(){
 }
 function display(i){
  current=i;
- const {image,title,description,facts}=projects[i];
+ const {title,description,facts}=projects[i];
  const lang=Number(document.documentElement.lang==='en');
  const order=projectOrder();
  $('#count').textContent=(lang?'Project ':'Proyek ')+(order.indexOf(i)+1)+' / '+order.length;
  $('#detail').textContent=title[lang];
- $('dialog img').src=image+'.webp';
- $('dialog img').alt=title[lang];
+ showViews(projects[i],lang);
  $('dialog p').textContent=description[lang];
  const list=$('dialog .facts');
  list.replaceChildren();
