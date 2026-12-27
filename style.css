@@ -25,7 +25,7 @@ img:not([hidden]){display:block}
 .skip{position:fixed;top:-100px;left:8px;background:var(--ink);color:var(--bg);z-index:10;padding:14px}
 .skip:focus{top:8px}
 header{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap,.round,nav,.actions,.actions a,.bar,.pager,.identity,.location,.controls,.section-head,.filters,.row,.contact,.bottom-line{display:flex;align-items:center}
+header .wrap,.round,nav,.actions,.actions a,.bar,.pager,.identity,.location,.section-head,.filters,.row,.contact,.bottom-line{display:flex;align-items:center}
 header .wrap{height:76px;position:relative}
 .brand{color:var(--accent);padding:8px 0}
 .brand svg{width:50px}
@@ -38,8 +38,8 @@ nav a[aria-current],nav a:hover,.role:hover,.contact a:hover,.bottom-line a:hove
 html[lang=id] #language [lang=id],html[lang=en] #language [lang=en]{color:var(--accent);font-weight:800}
 .round{width:40px;height:40px;border-radius:50%;justify-content:center}
 .round:hover,.pager button:hover,#close:hover{background:var(--foam)}
-#menu,#theme svg+svg,.dark #theme svg:first-child,#motion svg+svg,#motion.play svg:first-child{display:none}
-.dark #theme svg+svg,#motion.play svg+svg{display:block}
+#menu,#theme svg+svg,.dark #theme svg:first-child{display:none}
+.dark #theme svg+svg{display:block}
 
 /* A single centered introduction leads into the full-bleed waterline. */
 .hero{padding:clamp(28px,4svh,54px) 0 0;text-align:center}
@@ -81,7 +81,7 @@ html[lang=id] #language [lang=id],html[lang=en] #language [lang=en]{color:var(--
  .entering .photo{animation:seal .44s cubic-bezier(.2,.7,.2,1) both}
  .entering .photo:has(img:not([hidden])) .monogram{animation:dissolve .19s .31s both}
  .entering #portrait{animation:reveal-photo .44s .5s cubic-bezier(.18,.73,.18,1) both}
- .entering .hero h1>span,.entering .identity,.entering .intro p,.entering .intro .actions,.entering .controls{animation:appear .62s cubic-bezier(.19,.78,.18,1) both}
+ .entering .hero h1>span,.entering .identity,.entering .intro p,.entering .intro .actions{animation:appear .62s cubic-bezier(.19,.78,.18,1) both}
  .entering .hero h1>span:nth-child(1){animation-delay:.23s}
  .entering .hero h1>span:nth-child(2){animation-delay:.32s}
  .entering .hero h1>span:nth-child(3){animation-delay:.41s}
@@ -89,7 +89,6 @@ html[lang=id] #language [lang=id],html[lang=en] #language [lang=en]{color:var(--
  .entering .intro p{animation-delay:.65s}
  .entering .intro .actions{animation-delay:.75s}
  .entering .board{animation:unfold 1.06s .96s cubic-bezier(.24,.7,.17,1) both}
- .entering .controls{animation-delay:1.5s}
 }
 
 /* The coast is drawn in independent layers to preserve the scale of the vessels. */
@@ -168,14 +167,6 @@ html[lang=id] #language [lang=id],html[lang=en] #language [lang=en]{color:var(--
 .legend.left:before{left:calc(100% + 10px)}
 .legend.left:after{left:calc(100% + 44px)}
 
-.controls{justify-content:space-between;min-height:62px;color:var(--dim);font-size:13px}
-.controls div,.tips{display:flex;align-items:center;gap:6px}
-.controls div,.tips svg{flex-shrink:0}
-.tips{gap:9px;text-wrap:balance}
-.tips svg{width:18px}
-.controls button{color:var(--accent)}
-.controls button svg{width:18px;stroke-width:2}
-#motion svg{width:16px;stroke-width:2.5}
 @keyframes glide{from{transform:translate(0,0) scale(.78)}to{transform:translate(12vw,-6px) scale(1)}}
 @keyframes sweep{from{transform:translateY(50%) rotate(-6deg);opacity:.3}to{transform:translateY(50%) rotate(8deg);opacity:1}}
 @keyframes caustics{from{transform:skewX(-4deg);opacity:.38}to{transform:skewX(6deg);opacity:.75}}
@@ -264,7 +255,6 @@ dialog::backdrop{background:#041934a8}
  .board{height:clamp(282px,39svh,316px)}
  #usv{width:min(17vw,201px)}
  #rov{width:min(14vw,163px)}
- .controls{min-height:54px}
 }
 @media(max-width:1000px){
  .wrap{width:90%}nav{gap:22px}#language{margin-left:21px}
@@ -300,8 +290,6 @@ dialog::backdrop{background:#041934a8}
  .plants{width:133px}
  .bed{height:20%}
  .shoal{width:59px;bottom:17%}
- .controls{min-height:57px;font-size:12px}
- .controls div{gap:0}
  .board .legend{font-size:14px}
  .block,#proyek{padding:38px 0 44px}
  .columns{display:block}.columns h2{margin-bottom:26px}
@@ -334,8 +322,6 @@ dialog::backdrop{background:#041934a8}
  .board .legend small{font-size:10px;letter-spacing:.04em}
  .board .legend:before,.board .legend:after{display:none}
  .sea{margin-top:12px}
- .tips{gap:6px}
- .tips svg{width:15px}
 }
 @media(max-width:375px){
  .wrap{width:91%}
@@ -344,8 +330,7 @@ dialog::backdrop{background:#041934a8}
  .photo{width:65px}
  .intro p{font-size:14px}
  #usv{width:116px}#rov{width:97px}
- .tips svg{display:none}
  .bottom-line{font-size:11px}
 }
 @media(max-height:485px){header{position:relative}html{scroll-padding-top:0}.story>img{height:140px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}#replay{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}

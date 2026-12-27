@@ -3,8 +3,6 @@
 (()=>{
   const scene=document.querySelector('.sea');
   const board=scene.querySelector('.board');
-  const toggle=scene.querySelector('#motion');
-  const replay=scene.querySelector('#replay');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const surface=board.querySelector('.surface'), ocean=board.querySelector('#depth-path');
   const swell=board.querySelector('.swell'), ripple=board.querySelector('.ripple');
@@ -16,7 +14,7 @@
   ];
   const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
   let w,h,level,amplitude,frequency,time=0,frame=0,last=0;
-  let paused=reduced.matches,visible=false,compact=false;
+  let visible=false,compact=false;
 
   // Two traveling waves set both the water boundary and the pitch of the USV.
   function tide(x,phase=0){
@@ -34,7 +32,7 @@
     return y;
   }
   function splash(c){
-    if(paused||reduced.matches)return;
+    if(reduced.matches)return;
     if(splashes.length===4)splashes.shift();
     splashes.push({x:c.x,start:time,radius:c.width*.39,power:clamp(c.vy/(h*2),.3,1.2)});
   }
@@ -247,16 +245,12 @@
     frame=requestAnimationFrame(tick);
   }
   function play(){
-    const running=visible&&!paused&&!document.hidden&&!document.querySelector('dialog').open;
+    const running=visible&&!reduced.matches&&!document.hidden&&!document.querySelector('dialog').open;
     scene.classList.toggle('still',!running);
     if(!running){
       cancelAnimationFrame(frame);
       frame=last=0;
     }else if(!frame)frame=requestAnimationFrame(tick);
-    const en=document.documentElement.lang==='en';
-    toggle.title=paused?(en?'Play animation':'Putar animasi'):(en?'Pause animation':'Jeda animasi');
-    toggle.setAttribute('aria-label',toggle.title);
-    toggle.classList.toggle('play',paused);
   }
 
   // Mapping the drag point back to the current leg of the path avoids a jump
@@ -270,7 +264,7 @@
     draw(0);
   }
   function ceiling(){
-    if(paused)return 6;
+    if(reduced.matches)return 6;
     const header=document.querySelector('header').getBoundingClientRect();
     return Math.min(6,Math.max(0,header.bottom)+8-board.getBoundingClientRect().top);
   }
@@ -336,22 +330,12 @@
       if(!c.drag&&e.key.startsWith('Arrow'))release(c);
     });
   });
-  toggle.onclick=()=>{paused=!paused;play()};
   function finishIntro(){
     document.body.classList.remove('entering');
   }
   board.addEventListener('animationend',e=>{if(e.animationName==='unfold')finishIntro()});
-  replay.onclick=()=>{
-    window.scrollTo({top:0,behavior:'instant'});
-    finishIntro();
-    reset();
-    paused=false;
-    play();
-    if(!reduced.matches)requestAnimationFrame(()=>document.body.classList.add('entering'));
-  };
-  reduced.addEventListener('change',()=>{finishIntro();paused=reduced.matches;play()});
+  reduced.addEventListener('change',()=>{finishIntro();play()});
   document.addEventListener('visibilitychange',play);
-  document.addEventListener('languagechange',play);
   new MutationObserver(play).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']});
   const sizeObserver=new ResizeObserver(resize);
   sizeObserver.observe(board);

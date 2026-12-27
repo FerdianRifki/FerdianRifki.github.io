@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mechanical Design &amp; Robotics | Selected Projects</title>
+<meta name="description" content="Six engineering projects covering mechanical CAD, industrial enclosures, marine robotics and prototyping.">
+<meta property="og:title" content="Mechanical Design &amp; Robotics | Selected Projects">
+<meta property="og:description" content="Six projects in 3D CAD, control panel design and field-tested robotics.">
+<meta property="og:image" content="https://ferdianrifki.github.io/64.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ferdianrifki.github.io/work/">
+<link rel="canonical" href="https://ferdianrifki.github.io/work/">
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:26px}
+body{margin:0;background:#f5f8fc;color:#112943;font-family:Arial,Helvetica,sans-serif}
+.wrap{width:min(1160px,90%);margin:auto}
+header,footer,nav,.label,.spec{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:23px 0;border-bottom:1px solid #c6d5e4}
+nav{gap:clamp(14px,3vw,38px)}a{color:inherit;text-decoration:none}nav a,footer a{font-size:14px;font-weight:600}a:hover{text-decoration:underline;text-underline-offset:4px;color:#005fb9}
+.brand{font-weight:700;letter-spacing:-.6px;font-size:20px;display:flex;align-items:center;gap:10px}.brand:before{content:"";width:28px;height:24px;background:repeating-linear-gradient(115deg,#0367c7 0 5px,transparent 5px 9px);clip-path:polygon(30% 0,100% 0,70% 100%,0% 100%)}
+.label,.meta,small{font:600 12px/1.5 'Courier New',monospace;letter-spacing:1.2px;color:#005ead;text-transform:uppercase}
+.label span{color:#576e85}.intro{padding:52px 0 32px}.intro p{max-width:640px;margin-bottom:0}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(36px,5.8vw,76px);line-height:1.04;letter-spacing:-.062em;margin-top:12px}h1 span{color:#0867bc}
+h2{letter-spacing:-.04em;line-height:1.12;font-size:clamp(26px,3vw,38px);margin:13px 0 8px}h3{font-size:18px;font-weight:500;color:#195d97;line-height:1.35}p{font-size:16px;line-height:1.6;color:#405570;margin:15px 0}
+article{background:white;border:1px solid #d4e0ec;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.feature{display:grid;grid-template-columns:1fr 1.12fr;align-items:center}
+.content{padding:clamp(22px,3vw,40px);flex:1;display:flex;flex-direction:column}
+figure{background:white;display:grid;place-items:center;position:relative;isolation:isolate}
+img{display:block;width:100%;height:100%;object-fit:contain}
+.feature figure{padding:5%;grid-column:2;grid-row:1}
+.feature .content{grid-column:1;grid-row:1}
+.spec{justify-content:start;flex-wrap:wrap;gap:20px;border-top:1px solid #d8e3ef;padding-top:18px;margin-top:6px}
+.spec b{font-size:clamp(19px,2vw,25px);letter-spacing:-.04em;display:block;color:#112943}
+.spec div{font-size:13px;line-height:1.6;color:#4a6177}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:24px 0 48px}
+.grid figure{height:clamp(265px,27vw,350px);padding:22px;border-bottom:1px solid #e0eaf3}
+.grid img{position:absolute;inset:6%;width:88%;height:88%}
+#cnc figure{background:#b4b4b4}#cnc img{mix-blend-mode:normal;inset:0;width:100%;height:100%}
+#lever img{object-fit:cover;inset:0;width:100%;height:100%;object-position:center 51%}
+.meta{margin-top:auto;letter-spacing:.35px;padding-top:12px;font-size:12px}
+.grid article:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.grid article:last-child figure{border:0}
+footer{padding:22px 0 34px;border-top:1px solid #c6d5e4;color:#405570;font-size:14px}
+@media(max-width:800px){.feature,.grid,.grid article:last-child{display:flex;flex-direction:column;align-items:stretch}.feature figure{padding:12px 7% 0}.feature img{height:auto;max-height:320px}.intro{padding:32px 0 24px}.grid{gap:18px;margin:18px 0 30px}.grid figure{height:clamp(230px,64vw,340px)}.spec{gap:16px}.brand{font-size:18px}nav a{font-size:13px}header{padding:17px 0}nav a:first-child{display:none}p{font-size:15px}.label{font-size:11px}.content{padding:22px}.spec div{font-size:12px}footer{font-size:12px}}
+@media(max-width:450px){.wrap{width:92%}.brand{font-size:16px;gap:6px}nav a{font-size:12px}.brand:before{width:21px;height:20px}.spec{gap:12px}.spec b{font-size:18px}.spec div{font-size:11px}h1 span{display:block}}
+</style>
+</head>
+<body id="top"><div class="wrap">
+<header><div class="brand">Ferdian R.</div><nav aria-label="Featured projects"><a href="#navikara">Navikara</a><a href="#cnc">CNC panel</a><a href="#rov">Mini eROV</a></nav></header>
+<main>
+<div class="intro"><small>Selected engineering projects</small><h1>Mechanical design <span>&amp; robotics</span></h1>
+<p>I design enclosures, mechanisms and robotic vehicles. These six projects show how space, service access and field tests shaped my CAD work.</p></div>
+<article class="feature" id="navikara">
+<figure><img src="../64.webp" width="912" height="672" alt="Orange U-shaped rescue buoy with a central electronics cover and four thrusters"></figure>
+<div class="content"><div class="label">Surface robotics <span>01 / 06</span></div>
+<h2>Navikara rescue buoy</h2><h3>From hull design to towing trials</h3>
+<p>I designed the U-shaped fiberglass hull, integrated the control system and tested the prototype. A shore operator can move the buoy sideways using four thrusters, keeping the handhold facing the person in the water. GPS guides the return to shore.</p>
+<div class="spec"><div><b>83.1 kg</b>Towed load</div><div><b>0.38 m/s</b>Towing speed</div><div><b>172.94 m</b>Radio range¹</div></div>
+<p style="font-size:12px;margin-bottom:0">¹ Measured in a separate line-of-sight test.</p></div></article>
+<div class="grid">
+<article id="cnc"><figure><img src="../29.webp" alt="Open CNC enclosure showing the control electronics and wiring terminals" width="720" height="625"></figure>
+<div class="content"><div class="label">Industrial automation<span>02 / 06</span></div><h2>Denford Micromill CNC</h2><h3>Control panel enclosure</h3><p>A power supply, stepper drives and terminal blocks had to fit in a compact cabinet. I modeled the enclosure and planned the component positions and cable routes. Fans direct air across the drives and power supply, while the DIN rail terminals remain accessible from the front.</p><div class="meta">3D CAD · Cable routing · Component layout</div></div></article>
+<article id="rov"><figure><img src="../57.webp" alt="Mini eROV camera dome and green thrusters around a sealed cylinder" width="889" height="578"></figure>
+<div class="content"><div class="label">Underwater robotics<span>03 / 06</span></div><h2>Mini eROV V1</h2><h3>Inspection inside a 60 cm pipe</h3><p>I designed the mechanical assembly and cylinder end caps, then arranged seven thrusters around a single watertight electronics cylinder. The layout lets the vehicle steer in a narrow pipe while keeping the camera aimed forward. A clear dome protects the lens.</p><div class="meta">TEKNOFEST 2026 · International finalist</div></div></article>
+<article id="lever"><figure><img src="../60.webp" alt="Physical prototype of a geared control lever on a mounting plate" width="604" height="431"></figure>
+<div class="content"><div class="label">Prototyping<span>04 / 06</span></div><h2>Train control lever</h2><h3>A modular, 3D-printed mechanism</h3><p>I designed the gears, mounting brackets and housing for a high-speed train control lever prototype. The gears provide resistance as the lever moves. The split housing lets the team reprint and test individual parts without rebuilding the whole assembly.</p><div class="meta">Gear design · FDM printing · Assembly</div></div></article>
+<article id="auv"><figure><img src="../40.webp" alt="Underwater vehicle with camera assembly and cylindrical housings" width="1007" height="724"></figure>
+<div class="content"><div class="label">Underwater robotics<span>05 / 06</span></div><h2>eAUV 2024 V2.1</h2><h3>Camera mounts and payload release</h3><p>The EMOSVER team needed an autonomous vehicle that could locate underwater targets and release a payload. I designed the two camera mounts to extend the field of view and developed the release mechanism. Our team placed third nationally in underwater robotics at KRI 2024.</p><div class="meta">Mechanical design · Systems integration</div></div></article>
+<article id="asv"><figure><img src="../46.webp" alt="Twin-hull monitoring vessel with thrusters and an elevated electronics enclosure" width="930" height="721"></figure>
+<div class="content"><div class="label">Surface robotics<span>06 / 06</span></div><h2>Oil spill monitoring ASV</h2><h3>A stable platform for sampling</h3><p>I led the student team, designed the twin hulls and integrated the sensors. Four thrusters arranged in an X let the vessel approach a sampling point sideways while holding its heading. A raised enclosure keeps the radio and navigation equipment above the waterline.</p><div class="meta">PKM-KC 2024 · National research funding</div></div></article>
+</div></main>
+<footer><span>Ferdian R. · Mechanical design</span><a href="#top">Back to top ↑</a></footer>
+</div></body></html>

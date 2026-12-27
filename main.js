@@ -50,8 +50,9 @@ const projects=[
    'Twin hulls provide a stable platform for water quality sensors. Four thrusters in an X configuration allow the vessel to move sideways as it approaches a sampling point. A raised enclosure keeps the navigation and radio equipment above the waterline.'
   ],
   facts:[
-   ['Kontribusi','Contribution','Desain lambung, tata letak pendorong, dan integrasi sensor.','Hull design, thruster placement and sensor integration.'],
-   ['Pendanaan','Funding','Program Kreativitas Mahasiswa bidang Karsa Cipta (PKM-KC), 2024.','PKM-KC student innovation research grant, 2024.']
+   ['Peran','Role','Ketua tim PKM-KC 2024. Saya merancang lambung, mengatur posisi pendorong, dan mengintegrasikan sensor.','I led the 2024 PKM-KC team, designed the hull, laid out the thrusters and integrated the sensors.'],
+   ['Pendanaan','Funding','Program Kreativitas Mahasiswa bidang Karsa Cipta (PKM-KC), 2024.','PKM-KC student innovation research grant, 2024.'],
+   ['Poster','Poster','Saya ikut membuat poster sistem navigasi berbasis ArduPilot untuk pemantauan tumpahan minyak. PENS memegang hak cipta poster tersebut.','I co-created a poster on ArduPilot navigation for oil spill monitoring. PENS holds the copyright to the poster.']
   ]
  },
  {
@@ -186,8 +187,6 @@ function language(lang){
  $('#cv').download=en?'CV-Ferdian-EN.pdf':'CV-Ferdian.pdf';
  $('#cv').href=$('#cv').download+'?v=cv20261217';
  $('#theme').setAttribute('aria-label',en?'Toggle theme':'Ganti tema');
- $('#replay').title=en?'Replay intro':'Ulangi intro';
- $('#replay').setAttribute('aria-label',$('#replay').title);
  $('dialog button').setAttribute('aria-label',en?'Close':'Tutup');
  for(const el of document.querySelectorAll('.craft')){
   const name=el.id==='usv'?'Navikara USV':'Mini eROV V1';
@@ -195,7 +194,6 @@ function language(lang){
   el.title=name;
  }
  gallery(en);
- document.dispatchEvent(new Event('languagechange'));
  try{localStorage.bahasa=lang}catch{}
 }
 $('#language').onclick=()=>language(document.documentElement.lang==='en'?'id':'en');
