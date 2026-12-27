@@ -3,7 +3,7 @@ const projects=[
  {
   route:'navikara',image:64,group:'marine',
   photos:[
-   ['navikara','Uji gerak Navikara di kolam','Navikara pool trial'],
+   ['navikara-pool','Navikara di kolam · foto disunting','Navikara in the pool · edited photo'],
    ['hull','Lambung sebelum pemasangan perangkat elektronik','Hull before electronics installation'],
    ['wiring','Pengawatan di dalam boks kontrol','Control enclosure wiring']
   ],
