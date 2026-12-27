@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src 'sha384-TmFrYIjhj1+Ky8bluKhZhohLuZ8LGRwXgrgVPrjVRtF6CnWN9CWTqQoz/9IyNvwc' 'sha384-5x6L/uhC/tqEjHloBaplSrsgIzLLgf4d1s6gI9FvbDZ0SbiSvMWlEiXx8+x8a6Ab' 'sha384-DAu/pkKxMMFXWY9/9ZsDHrhpIPXDrR6gvlMz3xLcYIxfIoxoK6+JS9QAZtku/Vsj' 'sha384-Kl1MwSLDJUAgFuTk0VzVW6vvwz6FNoTzgvtUp9phzgXYtSmyIYd5O+t6y941gTgr'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; script-src 'sha384-TmFrYIjhj1+Ky8bluKhZhohLuZ8LGRwXgrgVPrjVRtF6CnWN9CWTqQoz/9IyNvwc' 'sha384-5x6L/uhC/tqEjHloBaplSrsgIzLLgf4d1s6gI9FvbDZ0SbiSvMWlEiXx8+x8a6Ab' 'sha384-Y1ZaiXT03H8UqXkY0G7OSK1NR3cYGosZZ47BYZjPvXjJ/xFBsXhT3cRB9dWe1cfV' 'sha384-Kl1MwSLDJUAgFuTk0VzVW6vvwz6FNoTzgvtUp9phzgXYtSmyIYd5O+t6y941gTgr'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ahmad Rifki Ferdian — Teknik Mekatronika</title>
@@ -16,7 +16,7 @@
 <link rel="icon" href="fr.svg" type="image/svg+xml">
 
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=cb2c7806e600" integrity="sha384-yyx4BuYA1gVyNZpVfc4SnBIVZ6XDEwJst52ktJXY/jhz3LDApan77+wKvvZmup+X">
+<link rel="stylesheet" href="style.css?v=8c0459fd07cf" integrity="sha384-jARZ/QfPbzw9qTkrGkavCUxrhR0fXu6JwKCVMGhpGy0mi7pGBIvU8lRklkqvL5tL">
 </head>
 <body id="home">
 <script src="boot.js?v=4e616b6088e1" integrity="sha384-TmFrYIjhj1+Ky8bluKhZhohLuZ8LGRwXgrgVPrjVRtF6CnWN9CWTqQoz/9IyNvwc"></script>
@@ -46,10 +46,13 @@
    <div class="wrap">
     <div class="intro">
       <div class="eyebrow" lang="en">Mechatronics Engineer</div>
-      <h1 id="name">Ahmad Rifki<br>Ferdian<span class="period">.</span></h1>
+      <h1 id="name">Ahmad Rifki Ferdian<span class="period">.</span></h1>
       <div class="identity">
-        <a class="role" href="#pengalaman" data-en="R&amp;D Technician · PT Aldzama">Teknisi R&amp;D · PT Aldzama</a>
-        <span class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Gresik, Indonesia</span>
+        <img id="portrait" src="rifki.webp" alt="Ahmad Rifki Ferdian" width="64" height="64">
+        <div>
+          <a class="role" href="#pengalaman" data-en="R&amp;D Technician · PT Aldzama">Teknisi R&amp;D · PT Aldzama</a>
+          <span class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Gresik, Indonesia</span>
+        </div>
       </div>
       <p data-en="I design mechanical components and electrical panels for Brokk demolition robots. My work also covers hydraulic inspections, control system troubleshooting and technical documentation.">Saya merancang komponen mekanik dan panel listrik untuk robot pembongkaran Brokk. Saya juga memeriksa sistem hidraulik, menangani gangguan kontrol, dan menyusun dokumentasi teknis.</p>
       <div class="actions">
@@ -57,17 +60,16 @@
         <a id="cv" href="CV-Ferdian.pdf?v=cv20261217" download="CV-Ferdian.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-en="Download CV">Unduh CV</span></a>
       </div>
     </div>
-    <div class="photo">
-      <svg class="draft" viewBox="0 0 500 500" aria-hidden="true">
-        <circle cx="250" cy="250" r="213"/>
-        <circle cx="250" cy="250" r="232" stroke-dasharray="4 6"/>
-        <circle cx="250" cy="250" r="202" stroke-width="6" stroke-dasharray="1 6" stroke-linecap="butt"/>
-        <path d="M0 250h500M250 0v500M71 71l358 358M71 429 429 71" stroke-dasharray="14 4 2 4"/>
-        <path d="M12 244v12m476-12v12M244 12h12m-12 476h12M42 62h14m-7-7v14m390 353h14m-7-7v14"/>
-        <g fill="currentColor"><circle cx="250" cy="37" r="4"/><circle cx="37" cy="250" r="4"/><circle cx="414" cy="86" r="4"/><circle cx="99" cy="401" r="4"/></g>
+    <a class="feature" href="#project-eauv" aria-haspopup="dialog">
+      <svg class="guides" viewBox="0 0 500 360" aria-hidden="true">
+        <path d="M15 199 346 8M154 352 485 161M27 222l197 114M276 24l197 114" stroke-dasharray="6 5"/>
+        <path d="M38 51h16m-8-8v16m392 241h16m-8-8v16M41 286h10m-5-5v10M449 51h10m-5-5v10"/>
+        <path d="M26 111h60l64 37M474 244h-61l-55-32"/>
+        <g fill="currentColor"><circle cx="26" cy="111" r="3"/><circle cx="474" cy="244" r="3"/></g>
       </svg>
-      <div class="disc"><img id="portrait" src="rifki.webp" alt="Ahmad Rifki Ferdian" width="1131" height="1280" fetchpriority="high"></div>
-    </div>
+      <img src="eauv-cad.webp" alt="" width="866" height="717" fetchpriority="high">
+      <span>eAUV 2024 V2.1 <span data-en="3D CAD model">Model CAD 3D</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+    </a>
    </div>
   </section>
   <div class="wrap">
@@ -426,6 +428,6 @@
 <div class="pager"><button id="prev" data-en="← Previous">← Sebelumnya</button><button id="next" data-en="Next →">Berikutnya →</button></div>
 </dialog>
 <script src="files.js?v=e71e8bfee842" integrity="sha384-5x6L/uhC/tqEjHloBaplSrsgIzLLgf4d1s6gI9FvbDZ0SbiSvMWlEiXx8+x8a6Ab"></script>
-<script src="main.js?v=0c0bbfa642b1" integrity="sha384-DAu/pkKxMMFXWY9/9ZsDHrhpIPXDrR6gvlMz3xLcYIxfIoxoK6+JS9QAZtku/Vsj"></script>
+<script src="main.js?v=63565a8974f4" integrity="sha384-Y1ZaiXT03H8UqXkY0G7OSK1NR3cYGosZZ47BYZjPvXjJ/xFBsXhT3cRB9dWe1cfV"></script>
 <script src="sea.js?v=2a5d4cc122c3" integrity="sha384-Kl1MwSLDJUAgFuTk0VzVW6vvwz6FNoTzgvtUp9phzgXYtSmyIYd5O+t6y941gTgr"></script>
 </body></html>

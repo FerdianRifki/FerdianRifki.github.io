@@ -292,26 +292,30 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
 .reach:hover{filter:brightness(.9)}
 .hero{position:relative;overflow:hidden;background:linear-gradient(110deg,var(--bg),var(--paper) 50%,var(--foam));border-bottom:1px solid var(--line)}
 .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#5084cd20 1px,transparent 1px),linear-gradient(90deg,#5084cd20 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(90deg,transparent 15%,black 90%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:53% 47%;align-items:center;padding:clamp(50px,4.6vw,74px) 0}
-.eyebrow{display:flex;align-items:center;gap:13px;color:var(--accent);font-size:14px;font-weight:760;letter-spacing:.145em;text-transform:uppercase}
+.hero .wrap{position:relative;display:grid;grid-template-columns:57% 43%;align-items:center;padding:clamp(44px,4.5vw,70px) 0}
+.eyebrow{display:flex;align-items:center;gap:13px;color:var(--accent);font-size:13px;font-weight:720;letter-spacing:.14em;text-transform:uppercase}
 .eyebrow:before{content:"";width:36px;height:2px;background:currentColor}
-.hero h1{font-size:clamp(60px,6.45vw,92px);font-weight:760;line-height:.99;letter-spacing:-.064em;margin:21px 0 23px}
+.hero h1{font-size:min(4.9vw,66px);font-weight:720;line-height:1.08;letter-spacing:-.054em;margin:15px 0 23px}
 .period{color:var(--accent)}
-.identity{gap:16px;line-height:1.4}
-.role{font-size:18px;letter-spacing:-.025em;font-weight:660}
-.location{gap:6px;font-size:15px;color:var(--dim);border-left:1px solid var(--leader);padding-left:16px}
-.location svg{width:17px;color:var(--accent)}
-.intro p{font-size:clamp(16px,1.3vw,18px);max-width:30em;line-height:1.65;margin-top:16px}
+.identity{gap:14px;line-height:1.4;text-align:left}
+.role{font-size:17px;letter-spacing:-.02em;font-weight:660}
+.location{gap:5px;font-size:14px;color:var(--dim);margin-top:4px}
+.location svg{width:15px;color:var(--accent)}
+.intro p{font-size:clamp(16px,1.25vw,18px);max-width:32em;line-height:1.65;margin-top:21px}
 .actions{margin-top:28px}
 .actions a{height:49px}
 #cv{background:var(--bg);border-color:var(--leader)}
 #cv:hover{background:var(--foam)}
-.photo{position:relative;width:94%;max-width:520px;justify-self:end;aspect-ratio:1}
-.draft{position:absolute;width:100%;color:var(--accent);opacity:.52;stroke-width:.85}
-.draft circle{stroke-linecap:butt}
-.disc{position:absolute;inset:12%;border-radius:50%;background:linear-gradient(140deg,#c6e1ff,#5498f3);box-shadow:0 16px 42px #12549f1f}
-.disc{overflow:hidden}
-#portrait{position:absolute;width:100%;height:100%;object-fit:contain;bottom:0}
+#portrait{width:64px;height:64px;object-fit:cover;object-position:50% 30%;border-radius:50%;background:#d8e8f9;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--line)}
+.feature{display:grid;justify-items:center;grid-template-rows:auto auto;align-items:center}
+.feature img,.guides{grid-area:1/1}
+.guides{width:100%;color:var(--accent);opacity:.52;stroke-width:1}
+.feature img{width:73%;height:auto;filter:drop-shadow(0 16px 11px #123c7026);transition:transform .3s}
+.feature>span{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:670}
+.feature span span{color:var(--dim);font-size:13px;font-weight:500;border-left:1px solid var(--leader);padding-left:12px}
+.feature span svg{width:16px;color:var(--accent)}
+.feature:hover img{transform:translateY(-4px)}
+.feature:hover>span{color:var(--accent)}
 #pengalaman .history{position:relative;border-left:1px solid var(--line);padding-left:30px}
 #pengalaman article{position:relative}
 #pengalaman article:before{content:"";position:absolute;top:9px;left:-36px;width:11px;height:11px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 5px var(--foam)}
@@ -332,7 +336,6 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
 @media(max-width:760px){
  #kontak{padding:26px 20px}
 }
-#portrait.replacement{height:100%;object-fit:cover;object-position:50% 30%;clip-path:circle(50%)}
 #keahlian{border:0;padding:48px 0 54px}
 #keahlian h2{display:flex;align-items:center;gap:18px;font-size:clamp(29px,2.65vw,38px)}
 #keahlian h2:after{content:"";height:1px;flex:1;background:var(--line)}
@@ -345,7 +348,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
 .areas a:hover strong{color:var(--accent)}
 @media(max-width:1100px){
  .areas{gap:10px}.areas a{padding:18px 13px}.areas strong{font-size:17px}
- .identity{gap:10px}.role{font-size:16px}.location{font-size:14px;padding-left:10px}
+ .role{font-size:16px}
  .reach{margin-left:6px;padding:11px}
 }
 @media(max-width:960px){
@@ -353,9 +356,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
  .areas{grid-template-columns:repeat(6,1fr)}
  .areas a{grid-column:span 2}
  .areas a:nth-last-child(-n+2){grid-column:span 3}
- .hero h1{font-size:6.7vw}
  .eyebrow{font-size:12px}
- .identity{flex-wrap:wrap}
 }
 @media(max-width:840px){
  #menu{display:flex}#language{margin-left:auto}
@@ -363,13 +364,12 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
  nav.open{display:grid;gap:0}
 }
 @media(max-width:760px){
- .hero .wrap{display:flex;flex-direction:column;text-align:center;padding:30px 0 40px;gap:20px}
- .hero:before{mask-image:linear-gradient(black,transparent 75%);background-size:32px 32px}
- .photo{order:-1;width:min(62vw,260px)}
- .hero h1{font-size:clamp(47px,12vw,65px);margin:14px 0 18px}
- .eyebrow,.identity,.actions{justify-content:center}
- .eyebrow:before{display:none}
- .intro p{font-size:15px;margin:14px auto 0;text-wrap:pretty}
+ .hero .wrap{display:block;padding:38px 0 40px}
+ .hero:before{mask-image:linear-gradient(120deg,transparent 40%,#0008);background-size:32px 32px}
+ .feature{display:none}
+ .hero h1{font-size:clamp(31px,8.6vw,48px);margin:14px 0 20px;text-wrap:balance}
+ #portrait{width:52px;height:52px}
+ .intro p{font-size:16px;margin-top:18px;text-wrap:pretty}
  .actions{margin-top:22px}.actions a{height:45px}
  #keahlian{padding:36px 0}.areas{grid-template-columns:repeat(2,1fr);margin-top:20px}
  .areas a:nth-child(n){grid-column:auto}
@@ -377,7 +377,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
  .areas strong{margin-top:12px}.areas span{font-size:14px}
 }
 @media(max-width:410px){
- .identity{flex-direction:column;gap:5px}.location{padding:0;border:0}
+ .eyebrow{font-size:11px;gap:9px}.eyebrow:before{width:24px}
  .areas{grid-template-columns:1fr}.areas a{padding:16px}
  .areas strong{margin-top:0}.areas svg{float:left;margin-right:16px}
  .areas span{display:block;clear:left}

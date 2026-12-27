@@ -194,7 +194,7 @@ function openProject(i,category='all'){
  history.pushState({fromGallery:true,category},'','#project-'+routes[i]);
  display(i);
 }
-for(const link of document.querySelectorAll('.areas a[href^="#project-"]')){
+for(const link of document.querySelectorAll('a[href^="#project-"]')){
  link.onclick=e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   e.preventDefault();
@@ -318,7 +318,6 @@ window.portfolioFiles.then(files=>{
  if(portrait && portrait.file!=='2026-12-17.webp'){
   const img=$('#portrait');
   img.onload=()=>img.hidden=false;
-  img.classList.add('replacement');
   img.src=portrait.url;
  }
  renderFiles('dokumen',$('#resources .files'));
