@@ -147,9 +147,8 @@ html[lang=id] #language [lang=id],html[lang=en] #language [lang=en]{color:var(--
 #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 25px}
 #grid button{text-align:left;align-self:start}
 .render{display:grid;place-items:center;aspect-ratio:1.55;overflow:hidden;border-radius:13px;background:#f1f6fb;isolation:isolate;position:relative}
-.render img{width:100%;height:100%;object-fit:contain;position:absolute;padding:8%;mix-blend-mode:multiply;transition:transform .4s}
+.render img{width:100%;height:100%;object-fit:contain;position:absolute;padding:10% 12%;mix-blend-mode:multiply;transition:transform .4s}
 .dark .render{background:#dfeaf7}
-.render img{padding:10% 12%}
 .photo-count{position:absolute;bottom:10px;left:12px;font-size:12px;font-weight:620;color:#243a5a;background:#ffffffef;border:1px solid #dde5ef;border-radius:6px;padding:3px 8px}
 .description{display:block;margin-top:18px;font-size:15px;color:var(--dim);line-height:1.55}
 .description strong{display:flex;justify-content:space-between;gap:8px;font-size:clamp(19px,1.55vw,22px);line-height:1.25;letter-spacing:-.035em;margin-bottom:7px;color:var(--ink)}
@@ -313,7 +312,39 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
 .disc{position:absolute;inset:12%;border-radius:50%;background:linear-gradient(140deg,#c6e1ff,#5498f3);box-shadow:0 16px 42px #12549f1f}
 .disc{overflow:hidden}
 #portrait{position:absolute;width:100%;height:100%;object-fit:contain;bottom:0}
-#migas h2{max-width:15ch}
+#migas h2{max-width:16ch;text-wrap:balance}
+.industry-link{display:inline-block;color:var(--accent);font-size:15px;font-weight:600;margin-top:16px}
+.industry-link:hover{text-decoration:underline;text-underline-offset:4px}
+#pengalaman .history{position:relative;border-left:1px solid var(--line);padding-left:30px}
+#pengalaman article{position:relative}
+#pengalaman article:before{content:"";position:absolute;top:9px;left:-36px;width:11px;height:11px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 5px var(--foam)}
+#pengalaman article+article:before{top:37px;background:var(--leader)}
+.skills>div:first-child{border-top:0;padding-top:0}
+#migas h3{margin-bottom:8px}
+#tentang h3{margin-bottom:18px}
+#migas .history{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+#migas article+article{margin:0;padding:0;border:0}
+#migas p{font-size:16px}
+#kontak{border:0;background:var(--paper);border-radius:18px;padding:38px;margin-bottom:35px}
+#kontak p{max-width:54ch}
+@media(min-width:920px){
+ dialog{width:min(92%,1080px)}
+ .story{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:32px;padding:8px 28px 28px}
+ .visual{align-self:start}
+ .story h3{font-size:29px;margin:0 0 16px}
+ #enlarge img{height:clamp(225px,38vh,370px)}
+ #enlarge img[src$="navikara-final.webp"]{height:auto;aspect-ratio:16/9}
+ .facts>div{grid-template-columns:30% 1fr}
+}
+@media(max-width:1000px){
+ #migas .history{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:760px){
+ #pengalaman h2{margin-bottom:0}
+ .industry-link{margin:10px 0 30px}
+ #kontak{padding:26px 20px}
+ #migas h2{max-width:none;text-wrap:initial}
+}
 #portrait.replacement{height:100%;object-fit:cover;object-position:50% 30%;clip-path:circle(50%)}
 #keahlian{border:0;padding:48px 0 54px}
 #keahlian h2{display:flex;align-items:center;gap:18px;font-size:clamp(29px,2.65vw,38px)}

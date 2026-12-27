@@ -3,15 +3,15 @@ const projects=[
  {
   route:'navikara',image:64,group:'marine',
   photos:[
-   ['navikara-pool','Navikara di kolam · foto disunting','Navikara in the pool · edited photo'],
+   ['navikara-final','Navikara di kolam · foto disunting','Navikara in the pool · edited photo'],
    ['hull','Lambung sebelum pemasangan perangkat elektronik','Hull before electronics installation'],
    ['wiring','Pengawatan di dalam boks kontrol','Control enclosure wiring']
   ],
   title:['Navikara Smart Life Buoy','Navikara Smart Life Buoy'],
-  note:['Pelampung penyelamat dengan kendali nirkabel dan navigasi GPS.','A remotely controlled rescue buoy with GPS return-to-launch.'],
+  note:['Pelampung kendali jarak jauh. Dalam uji tarik, Navikara membawa beban 83,10 kg pada 0,38 m/s.','A remote-controlled rescue buoy that towed 83.10 kg at 0.38 m/s in testing.'],
   description:[
-   'Penolong yang masuk ke air ikut berisiko tenggelam. Navikara memungkinkan tim SAR mengirim pelampung dari tepi perairan dan menarik korban kembali. Lambung berbentuk U menyediakan ruang untuk berpegangan. Empat pendorong T200 memungkinkan pelampung bergerak ke samping tanpa memutar haluan.',
-   'Rescuers who enter the water put themselves at risk. Navikara lets a SAR team send a buoy from shore and tow the victim back. The U-shaped fiberglass hull provides a handhold. Four T200 thrusters let the buoy move sideways without turning, and GPS guides its return to the launch point.'
+   'Tim SAR dapat mengendalikan Navikara dari tepi perairan untuk menjangkau dan menarik korban. Lambung berbentuk U memberi ruang untuk berpegangan. Empat pendorong T200 memungkinkan gerak menyamping tanpa memutar haluan, sementara GPS memandu pelampung kembali ke titik awal.',
+   'Rescue teams can steer Navikara from shore to reach and tow a person in the water. Its U-shaped hull provides a handhold. Four T200 thrusters allow sideways movement without turning, and GPS guides the buoy back to the launch point.'
   ],
   facts:[
    ['Kontribusi','Contribution','Perancangan lambung, integrasi sistem kendali, dan uji lapangan.','Hull design, control system integration and field testing.'],
@@ -50,7 +50,7 @@ const projects=[
  {
   route:'asv',image:46,group:'marine',
   title:['ASV Pemantau Tumpahan Minyak','Oil Spill Monitoring ASV'],
-  note:['Katamaran otonom yang dapat bergeser tanpa mengubah arah haluan.','An autonomous catamaran that can move laterally while holding its heading.'],
+  note:['Sebagai ketua tim PKM-KC, saya merancang lambung katamaran dan mengintegrasikan sensor.','As PKM-KC team lead, I designed the catamaran hull and integrated the sensors.'],
   description:[
    'Dua lambung menopang sensor pemantauan kualitas air. Empat pendorong dalam konfigurasi X memungkinkan kapal bergeser ke samping saat mendekati titik pengamatan. Perangkat navigasi dan komunikasi berada di atas garis air agar terlindung dari percikan.',
    'Twin hulls provide a stable platform for water quality sensors. Four thrusters in an X configuration allow the vessel to move sideways as it approaches a sampling point. A raised enclosure keeps the navigation and radio equipment above the waterline.'
