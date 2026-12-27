@@ -142,6 +142,13 @@ function openProject(i,category='all'){
  history.pushState({fromGallery:true,category},'','#project-'+routes[i]);
  display(i);
 }
+for(const link of document.querySelectorAll('.areas a[href^="#project-"]')){
+ link.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  openProject(routes.indexOf(link.hash.slice(9)));
+ };
+}
 function navigate(step){
  const order=projectOrder();
  const i=order[(order.indexOf(current)+step+order.length)%order.length];
@@ -180,7 +187,7 @@ const strings=[...document.querySelectorAll('[data-en]')].map(el=>[el,el.textCon
 function language(lang){
  const en=lang==='en';
  document.documentElement.lang=lang;
- document.title='Ahmad Rifki Ferdian — '+(en?'Mechatronics & Robotics':'Mekatronika & Robotika');
+ document.title='Ahmad Rifki Ferdian — '+(en?'Mechatronics Engineering':'Teknik Mekatronika');
  strings.forEach(([el,id,eng])=>el.textContent=en?eng:id);
  $('#language').title=en?'Bahasa Indonesia':'English';
  $('#language').setAttribute('aria-label',$('#language').title);
@@ -256,10 +263,10 @@ function renderFiles(folder,container){
 window.portfolioFiles.then(files=>{
  mediaList=files;
  const portrait=files.find(f=>f.folder==='profil');
- if(portrait){
+ if(portrait && portrait.file!=='2026-12-17.webp'){
   const img=$('#portrait');
   img.onload=()=>img.hidden=false;
-  img.classList.toggle('original',portrait.file==='0000-cv.webp');
+  img.classList.add('replacement');
   img.src=portrait.url;
  }
  renderFiles('dokumen',$('#resources .files'));
