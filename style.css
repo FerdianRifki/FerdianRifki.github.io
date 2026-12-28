@@ -169,6 +169,10 @@ article strong{display:block;margin:8px 0 11px;color:var(--accent);letter-spacin
 .duties li{padding-left:.25em}
 .duties li+li{margin-top:7px}
 .duties li::marker{color:var(--accent)}
+.history .competencies{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 0;padding:0;list-style:none}
+.competencies li{max-width:100%;padding:4px 10px;border-radius:6px;background:var(--foam);color:var(--marine);font-size:13px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.history article{min-width:0}
+.history{min-width:0}
 #tentang h3{margin:32px 0 16px}
 .skills>div,.facts>div{border-top:1px solid var(--line);display:grid;grid-template-columns:34% 1fr;gap:4%;padding:15px 0}
 dt{font-weight:650;letter-spacing:-.015em}
