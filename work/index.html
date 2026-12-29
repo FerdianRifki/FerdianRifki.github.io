@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'sha384-ZHQ7xb/MsST2kU3zfwtxoHfOcCbbkpn4r133bLiaBW4SbJ56k4wrGAhZm6MW3+RN'; style-src-attr 'none'; script-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Mechanical Design &amp; Robotics | Selected Projects</title>
 <meta name="description" content="Six engineering projects covering mechanical CAD, industrial enclosures, marine robotics and prototyping.">
@@ -46,6 +46,7 @@ img{display:block;width:100%;height:100%;object-fit:contain}
 footer{padding:22px 0 34px;border-top:1px solid #c6d5e4;color:#405570;font-size:14px}
 @media(max-width:800px){.feature,.grid,.grid article:last-child{display:flex;flex-direction:column;align-items:stretch}.feature figure{padding:12px 7% 0}.feature img{height:auto;max-height:320px}.intro{padding:32px 0 24px}.grid{gap:18px;margin:18px 0 30px}.grid figure{height:clamp(230px,64vw,340px)}.spec{gap:16px}.brand{font-size:18px}nav a{font-size:13px}header{padding:17px 0}nav a:first-child{display:none}p{font-size:15px}.label{font-size:11px}.content{padding:22px}.spec div{font-size:12px}footer{font-size:12px}}
 @media(max-width:450px){.wrap{width:92%}.brand{font-size:16px;gap:6px}nav a{font-size:12px}.brand:before{width:21px;height:20px}.spec{gap:12px}.spec b{font-size:18px}.spec div{font-size:11px}h1 span{display:block}}
+p.test-note{font-size:12px;margin-bottom:0}
 </style>
 </head>
 <body id="top"><div class="wrap">
@@ -59,7 +60,7 @@ footer{padding:22px 0 34px;border-top:1px solid #c6d5e4;color:#405570;font-size:
 <h2>Navikara rescue buoy</h2><h3>From hull design to towing trials</h3>
 <p>I designed the U-shaped fiberglass hull, integrated the control system and tested the prototype. A shore operator can move the buoy sideways using four thrusters, keeping the handhold facing the person in the water. GPS guides the return to shore.</p>
 <div class="spec"><div><b>83.1 kg</b>Towed load</div><div><b>0.38 m/s</b>Towing speed</div><div><b>172.94 m</b>Radio range¹</div></div>
-<p style="font-size:12px;margin-bottom:0">¹ Measured in a separate line-of-sight test.</p></div></article>
+<p class="test-note">¹ Measured in a separate line-of-sight test.</p></div></article>
 <div class="grid">
 <article id="cnc"><figure><img src="../29.webp" alt="Open CNC enclosure showing the control electronics and wiring terminals" width="720" height="625"></figure>
 <div class="content"><div class="label">Industrial automation<span>02 / 06</span></div><h2>Denford Micromill CNC</h2><h3>Control panel enclosure</h3><p>A power supply, stepper drives and terminal blocks had to fit in a compact cabinet. I modeled the enclosure and planned the component positions and cable routes. Fans direct air across the drives and power supply, while the DIN rail terminals remain accessible from the front.</p><div class="meta">3D CAD · Cable routing · Component layout</div></div></article>
